@@ -10,6 +10,9 @@
   --amber: #e8c547;
   --danger: #b42318;
   --success: #1f7a4d;
+  --font-body: "IBM Plex Sans Variable", "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-display: "Literata Variable", "Literata", Georgia, "Times New Roman", serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
   --radius: 2px;
   --container: 1320px;
   --ease: cubic-bezier(0.2, 0.7, 0.2, 1);

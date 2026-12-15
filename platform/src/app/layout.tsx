@@ -1,13 +1,12 @@
 import type { Metadata } from "next";
-import { IBM_Plex_Mono, IBM_Plex_Sans, Literata } from "next/font/google";
+import "@fontsource-variable/ibm-plex-sans";
+import "@fontsource-variable/literata";
+import "@fontsource/ibm-plex-mono/400.css";
+import "@fontsource/ibm-plex-mono/500.css";
 import "./globals.css";
 import { SiteHeader } from "@/components/layout/site-header";
 import { SiteFooter } from "@/components/layout/site-footer";
 import { appUrl } from "@/lib/utils";
-
-const body = IBM_Plex_Sans({ subsets: ["latin", "latin-ext", "cyrillic", "cyrillic-ext"], variable: "--font-body", display: "swap", weight: ["400", "500", "600", "700"] });
-const display = Literata({ subsets: ["latin", "latin-ext", "cyrillic", "cyrillic-ext"], variable: "--font-display", display: "swap", weight: ["400", "500", "600", "700"] });
-const mono = IBM_Plex_Mono({ subsets: ["latin", "latin-ext", "cyrillic", "cyrillic-ext"], variable: "--font-mono", display: "swap", weight: ["400", "500"] });
 
 export const metadata: Metadata = {
   metadataBase: new URL(appUrl()),
@@ -18,7 +17,7 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="ru" className={`${body.variable} ${display.variable} ${mono.variable}`}>
+    <html lang="ru">
       <body>
         <a className="skip-link" href="#content">К содержанию</a>
         <SiteHeader />
