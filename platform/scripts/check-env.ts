@@ -1,43 +1,44 @@
+import { storageConfig } from "../src/lib/storage/config";
+
 const errors: string[] = [];
 const isVercel = Boolean(process.env.VERCEL);
 
 if (!process.env.DATABASE_URL?.trim()) {
-  errors.push("DATABASE_URL обязателен: укажите PostgreSQL (Neon/Supabase или свой).");
+  errors.push("DATABASE_URL РѕР±СЏР·Р°С‚РµР»РµРЅ: СѓРєР°Р¶РёС‚Рµ PostgreSQL (Neon/Supabase РёР»Рё СЃРІРѕР№).");
 } else if (!/^postgres(ql)?:\/\//.test(process.env.DATABASE_URL.trim())) {
-  errors.push("DATABASE_URL должен начинаться с postgres:// или postgresql://.");
+  errors.push("DATABASE_URL РґРѕР»Р¶РµРЅ РЅР°С‡РёРЅР°С‚СЊСЃСЏ СЃ postgres:// РёР»Рё postgresql://.");
 }
 
 const publicUrl = process.env.APP_URL?.trim()
   || process.env.VERCEL_PROJECT_PRODUCTION_URL?.trim()
   || process.env.VERCEL_URL?.trim();
 if (!publicUrl) {
-  errors.push("APP_URL обязателен: публичный адрес сайта.");
+  errors.push("APP_URL РѕР±СЏР·Р°С‚РµР»РµРЅ: РїСѓР±Р»РёС‡РЅС‹Р№ Р°РґСЂРµСЃ СЃР°Р№С‚Р°.");
+}
+
+const storage = storageConfig();
+
+if (storage.driver === "S3" && !storage.bucket) {
+  errors.push("S3_BUCKET РѕР±СЏР·Р°С‚РµР»РµРЅ РґР»СЏ S3-С…СЂР°РЅРёР»РёС‰Р°.");
 }
 
 if (isVercel) {
-  if (process.env.STORAGE_DRIVER !== "S3") {
-    errors.push("STORAGE_DRIVER=S3 обязателен на Vercel: локальный диск не сохраняет файлы.");
-  }
-  if (process.env.STORAGE_DRIVER === "S3" && !process.env.S3_BUCKET?.trim()) {
-    errors.push("S3_BUCKET обязателен для S3-хранилища.");
+  if (storage.driver !== "S3") {
+    errors.push("РќР° Vercel РЅСѓР¶РЅРѕ S3-С…СЂР°РЅРёР»РёС‰Рµ: РїРѕРґРєР»СЋС‡РёС‚Рµ Neon Storage (AWS_ENDPOINT_URL_S3) РёР»Рё Р·Р°РґР°Р№С‚Рµ STORAGE_DRIVER=S3.");
   }
   if (Number(process.env.MAX_UPLOAD_MB || 4) > 4) {
-    console.warn("MAX_UPLOAD_MB > 4 МБ. Vercel ограничивает тело запроса ~4.5 МБ; большие файлы будут отклонены.");
+    console.warn("MAX_UPLOAD_MB > 4 РњР‘. Vercel РѕРіСЂР°РЅРёС‡РёРІР°РµС‚ С‚РµР»Рѕ Р·Р°РїСЂРѕСЃР° ~4.5 РњР‘; Р±РѕР»СЊС€РёРµ С„Р°Р№Р»С‹ Р±СѓРґСѓС‚ РѕС‚РєР»РѕРЅРµРЅС‹.");
   }
 }
 
-if (process.env.STORAGE_DRIVER === "S3") {
-  const hasKeyId = Boolean(process.env.S3_ACCESS_KEY_ID?.trim());
-  const hasSecret = Boolean(process.env.S3_SECRET_ACCESS_KEY?.trim());
-  if (hasKeyId !== hasSecret) {
-    errors.push("S3_ACCESS_KEY_ID и S3_SECRET_ACCESS_KEY задаются вместе.");
-  }
+if (storage.driver === "S3" && Boolean(storage.accessKeyId) !== Boolean(storage.secretAccessKey)) {
+  errors.push("РљР»СЋС‡ РґРѕСЃС‚СѓРїР° S3 Рё СЃРµРєСЂРµС‚ Р·Р°РґР°СЋС‚СЃСЏ РІРјРµСЃС‚Рµ (S3_* РёР»Рё AWS_*).");
 }
 
 if (errors.length) {
-  console.error("Ошибка окружения: проверьте переменные.");
+  console.error("РћС€РёР±РєР° РѕРєСЂСѓР¶РµРЅРёСЏ: РїСЂРѕРІРµСЂСЊС‚Рµ РїРµСЂРµРјРµРЅРЅС‹Рµ.");
   for (const error of errors) console.error(`- ${error}`);
   process.exit(1);
 }
 
-console.log(`Окружение готово${isVercel ? " для Vercel" : ""}.`);
+console.log(`РћРєСЂСѓР¶РµРЅРёРµ РіРѕС‚РѕРІРѕ${isVercel ? " РґР»СЏ Vercel" : ""}.`);

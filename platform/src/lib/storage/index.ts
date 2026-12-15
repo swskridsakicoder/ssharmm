@@ -3,6 +3,7 @@ import { mkdir, readFile, writeFile } from "node:fs/promises";
 import path from "node:path";
 import { PutObjectCommand, GetObjectCommand, S3Client } from "@aws-sdk/client-s3";
 import { query } from "@/lib/db";
+import { storageConfig } from "./config";
 import type { MediaAsset } from "@/types";
 
 export type MediaKind = "image" | "audio" | "video" | "model" | "file";
@@ -19,7 +20,7 @@ const maxUploadMb = () => Math.max(1, Number(process.env.MAX_UPLOAD_MB || (proce
 const maxBytes = () => maxUploadMb() * 1024 * 1024;
 
 function assertRemoteStorage() {
-  if (process.env.VERCEL && process.env.STORAGE_DRIVER !== "S3") {
+  if (process.env.VERCEL && !usesS3()) {
     throw new Error("STORAGE_DRIVER=S3 обязателен на Vercel: локальный диск не сохраняет файлы между запросами.");
   }
 }
@@ -81,15 +82,24 @@ function textStarts(bytes: Buffer, value: string) {
   return bytes.subarray(0, 40).toString("latin1").includes(value);
 }
 
+const usesS3 = () => storageConfig().driver === "S3";
+
+function requireBucket() {
+  const { bucket } = storageConfig();
+  if (!bucket) throw new Error("S3_BUCKET не задан");
+  return bucket;
+}
+
 let s3: S3Client | null = null;
 function getS3() {
   if (!s3) {
+    const config = storageConfig();
     s3 = new S3Client({
-      endpoint: process.env.S3_ENDPOINT || undefined,
-      region: process.env.S3_REGION || "us-east-1",
-      forcePathStyle: Boolean(process.env.S3_ENDPOINT),
-      credentials: process.env.S3_ACCESS_KEY_ID
-        ? { accessKeyId: process.env.S3_ACCESS_KEY_ID, secretAccessKey: process.env.S3_SECRET_ACCESS_KEY || "" }
+      endpoint: config.endpoint,
+      region: config.region,
+      forcePathStyle: Boolean(config.endpoint),
+      credentials: config.accessKeyId && config.secretAccessKey
+        ? { accessKeyId: config.accessKeyId, secretAccessKey: config.secretAccessKey }
         : undefined,
     });
   }
@@ -103,10 +113,8 @@ function localPath(key: string) {
 
 export async function storeBytes(key: string, bytes: Buffer): Promise<void> {
   assertRemoteStorage();
-  if (process.env.STORAGE_DRIVER === "S3") {
-    const bucket = process.env.S3_BUCKET;
-    if (!bucket) throw new Error("S3_BUCKET не задан");
-    await getS3().send(new PutObjectCommand({ Bucket: bucket, Key: key, Body: bytes }));
+  if (usesS3()) {
+    await getS3().send(new PutObjectCommand({ Bucket: requireBucket(), Key: key, Body: bytes }));
     return;
   }
   const target = localPath(key);
@@ -116,10 +124,8 @@ export async function storeBytes(key: string, bytes: Buffer): Promise<void> {
 
 export async function readBytes(key: string): Promise<Buffer> {
   assertRemoteStorage();
-  if (process.env.STORAGE_DRIVER === "S3") {
-    const bucket = process.env.S3_BUCKET;
-    if (!bucket) throw new Error("S3_BUCKET не задан");
-    const result = await getS3().send(new GetObjectCommand({ Bucket: bucket, Key: key }));
+  if (usesS3()) {
+    const result = await getS3().send(new GetObjectCommand({ Bucket: requireBucket(), Key: key }));
     const chunks: Buffer[] = [];
     for await (const chunk of result.Body as AsyncIterable<Uint8Array>) chunks.push(Buffer.from(chunk));
     return Buffer.concat(chunks);
@@ -151,9 +157,9 @@ export async function saveUpload(file: File, requestedKind: MediaKind, ownerId: 
 export async function deleteAsset(asset: MediaAsset, ownerId: string): Promise<void> {
   assertRemoteStorage();
   await query("delete from media_assets where id = $1::uuid", [asset.id], { userId: ownerId, role: "user" });
-  if (process.env.STORAGE_DRIVER === "S3") {
+  if (usesS3()) {
     const { DeleteObjectCommand } = await import("@aws-sdk/client-s3");
-    await getS3().send(new DeleteObjectCommand({ Bucket: process.env.S3_BUCKET, Key: asset.storage_key }));
+    await getS3().send(new DeleteObjectCommand({ Bucket: requireBucket(), Key: asset.storage_key }));
   } else {
     const { unlink } = await import("node:fs/promises");
     await unlink(localPath(asset.storage_key)).catch(() => {});

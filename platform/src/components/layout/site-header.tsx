@@ -4,24 +4,24 @@ import { getNotifications } from "@/lib/data/account";
 import { AuthControls } from "./auth-controls";
 
 const nav = [
-  { href: "/catalog", label: "Êàòàëîã" },
-  { href: "/catalog?type=company", label: "Êîìïàíèè" },
-  { href: "/catalog?type=musician", label: "Ìóçûêàíòû" },
-  { href: "/catalog?type=3d-artist", label: "3D-õóäîæíèêè" },
+  { href: "/catalog", label: "ĞšĞ°Ñ‚Ğ°Ğ»Ğ¾Ğ³" },
+  { href: "/catalog?type=company", label: "ĞšĞ¾Ğ¼Ğ¿Ğ°Ğ½Ğ¸Ğ¸" },
+  { href: "/catalog?type=musician", label: "ĞœÑƒĞ·Ñ‹ĞºĞ°Ğ½Ñ‚Ñ‹" },
+  { href: "/catalog?type=3d-artist", label: "3D-Ñ…ÑƒĞ´Ğ¾Ğ¶Ğ½Ğ¸ĞºĞ¸" },
 ];
 
 export async function SiteHeader() {
   const user = await getCurrentUser();
   const notifications = user ? await getNotifications(user.id) : [];
-  const unread = notifications.filter((n) => !n.is_read).length;
+  const unread = notifications.filter((n) => !n.read_at).length;
 
   return (
     <header className="site-header">
       <div className="container site-header__inner">
-        <Link href="/" className="brand" aria-label="{sharm} — íà ãëàâíóş">
+        <Link href="/" className="brand" aria-label="{sharm} â€” Ğ½Ğ° Ğ³Ğ»Ğ°Ğ²Ğ½ÑƒÑ">
           <span className="brand__mark">{"{sharm}"}</span>
         </Link>
-        <nav className="site-header__nav" aria-label="Îñíîâíàÿ íàâèãàöèÿ">
+        <nav className="site-header__nav" aria-label="ĞÑĞ½Ğ¾Ğ²Ğ½Ğ°Ñ Ğ½Ğ°Ğ²Ğ¸Ğ³Ğ°Ñ†Ğ¸Ñ">
           {nav.map((item) => <Link key={item.href} href={item.href} className="nav-link">{item.label}</Link>)}
         </nav>
         <AuthControls signedIn={Boolean(user)} displayName={user?.display_name} unread={unread} />

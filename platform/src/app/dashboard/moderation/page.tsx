@@ -7,13 +7,13 @@ export default async function DashboardModerationPage() {
   const user = await getCurrentUser();
   if (!user) redirect("/login?next=/dashboard/moderation");
   if (user.role !== "admin") redirect("/dashboard");
-  const [comments, reports] = await Promise.all([getModerationComments(user.id, user.role), getReports(user.id, user.role)]);
+  const [comments, reports] = await Promise.all([getModerationComments(user.id), getReports(user.id)]);
   return (
     <div>
-      <div className="eyebrow" style={{ marginBottom: 12 }}>Модерация</div>
-      <h1 className="section__title" style={{ marginBottom: 28 }}>Жалобы и комментарии</h1>
-      <p className="section__note" style={{ marginBottom: 24 }}>Скрывайте проблемные комментарии и закрывайте жалобы. Доступно только администратору.</p>
-      <ModerationPanel initialComments={comments} initialReports={reports} />
+      <div className="eyebrow" style={{ marginBottom: 12 }}>РњРѕРґРµСЂР°С†РёСЏ</div>
+      <h1 className="section__title" style={{ marginBottom: 28 }}>Р–Р°Р»РѕР±С‹ Рё РєРѕРјРјРµРЅС‚Р°СЂРёРё</h1>
+      <p className="section__note" style={{ marginBottom: 24 }}>РЎРєСЂС‹РІР°Р№С‚Рµ РїСЂРѕР±Р»РµРјРЅС‹Рµ РєРѕРјРјРµРЅС‚Р°СЂРёРё Рё Р·Р°РєСЂС‹РІР°Р№С‚Рµ Р¶Р°Р»РѕР±С‹. Р”РѕСЃС‚СѓРїРЅРѕ С‚РѕР»СЊРєРѕ Р°РґРјРёРЅРёСЃС‚СЂР°С‚РѕСЂСѓ.</p>
+      <ModerationPanel comments={comments} reports={reports} />
     </div>
   );
 }

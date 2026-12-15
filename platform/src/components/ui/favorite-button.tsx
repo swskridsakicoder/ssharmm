@@ -16,9 +16,9 @@ export function FavoriteButton({ profileId, initialFavorite, signedIn, compact =
     if (res.ok) setFav(Boolean(data.favorite));
   }
   return (
-    <button type="button" className={`fav-btn${compact ? " fav-btn--compact" : ""}${fav ? " is-active" : ""}`} aria-pressed={fav} aria-label={fav ? "Убрать из избранного" : "В избранное"} onClick={toggle} disabled={busy}>
+    <button type="button" className={`fav-btn${compact ? " fav-btn--compact" : ""}${fav ? " is-active" : ""}`} aria-pressed={fav} aria-label={fav ? "РЈР±СЂР°С‚СЊ РёР· РёР·Р±СЂР°РЅРЅРѕРіРѕ" : "Р’ РёР·Р±СЂР°РЅРЅРѕРµ"} onClick={toggle} disabled={busy}>
       <Heart size={compact ? 16 : 18} fill={fav ? "currentColor" : "none"} aria-hidden="true" />
-      {!compact && <span>{fav ? "В избранном" : "В избранное"}</span>}
+      {!compact && <span>{fav ? "Р’ РёР·Р±СЂР°РЅРЅРѕРј" : "Р’ РёР·Р±СЂР°РЅРЅРѕРµ"}</span>}
     </button>
   );
 }

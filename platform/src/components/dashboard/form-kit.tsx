@@ -2,6 +2,7 @@ import type { ReactNode } from "react";
 
 type FieldProps = {
   label: string;
+  htmlFor?: string;
   name?: string;
   type?: string;
   value?: string;
@@ -19,8 +20,9 @@ type FieldProps = {
 };
 
 export function Field(props: FieldProps) {
-  const { label, hint, error, children, rows, onChange, ...rest } = props;
+  const { label, hint, error, children, rows, onChange, htmlFor, ...rest } = props;
   const common = {
+    id: htmlFor,
     className: `field__input${error ? " field__input--error" : ""}`,
     name: rest.name,
     value: rest.value,
@@ -42,30 +44,44 @@ export function Field(props: FieldProps) {
   );
 }
 
-export function LinkRows({ links, onChange }: { links: string[]; onChange: (links: string[]) => void }) {
-  function set(index: number, value: string) {
-    const next = links.slice();
-    next[index] = value;
-    onChange(next);
+export type LinkPair = { label: string; url: string };
+
+export function LinkRows({ title = "РЎСЃС‹Р»РєРё", items, onChange }: { title?: string; items: LinkPair[]; onChange: (items: LinkPair[]) => void }) {
+  function set(index: number, key: keyof LinkPair, value: string) {
+    onChange(items.map((item, i) => (i === index ? { ...item, [key]: value } : item)));
   }
-  function add() { onChange([...links, ""]); }
-  function remove(index: number) { onChange(links.filter((_, i) => i !== index)); }
+  function add() { onChange([...items, { label: "", url: "" }]); }
+  function remove(index: number) { onChange(items.filter((_, i) => i !== index)); }
   return (
-    <div className="field">
-      <span className="field__label">Ссылки</span>
+    <fieldset className="field">
+      <legend className="field__label">{title}</legend>
       <div className="link-rows">
-        {links.map((link, index) => (
+        {items.map((item, index) => (
           <div key={index} className="link-row">
-            <input className="field__input" value={link} onChange={(e) => set(index, e.target.value)} placeholder="https://..." />
-            <button type="button" className="link-row__remove" aria-label="Удалить ссылку" onClick={() => remove(index)}>?</button>
+            <input className="field__input" aria-label={`${title}: РЅР°Р·РІР°РЅРёРµ ${index + 1}`} value={item.label} onChange={(e) => set(index, "label", e.target.value)} placeholder="РќР°Р·РІР°РЅРёРµ" />
+            <input className="field__input" aria-label={`${title}: Р°РґСЂРµСЃ ${index + 1}`} type="url" value={item.url} onChange={(e) => set(index, "url", e.target.value)} placeholder="https://..." />
+            <button type="button" className="link-row__remove" aria-label="РЈРґР°Р»РёС‚СЊ СЃСЃС‹Р»РєСѓ" onClick={() => remove(index)}>Г—</button>
           </div>
         ))}
       </div>
-      <button type="button" className="btn btn--ghost" onClick={add}>Добавить ссылку</button>
-    </div>
+      <button type="button" className="btn btn--ghost" onClick={add}>Р”РѕР±Р°РІРёС‚СЊ СЃСЃС‹Р»РєСѓ</button>
+    </fieldset>
   );
 }
 
-export function FormNotice({ tone, children }: { tone: "error" | "success" | "muted"; children: ReactNode }) {
-  return <div className={`notice notice--${tone}`} role={tone === "error" ? "alert" : "status"}>{children}</div>;
+type FormNoticeProps =
+  | { tone: "error" | "success" | "muted"; children: ReactNode }
+  | { error?: string | null; message?: string | null; errorTestId?: string };
+
+export function FormNotice(props: FormNoticeProps) {
+  if ("tone" in props) {
+    return <div className={`notice notice--${props.tone}`} role={props.tone === "error" ? "alert" : "status"}>{props.children}</div>;
+  }
+  if (props.error) {
+    return <div className="notice notice--error" role="alert" data-testid={props.errorTestId}>{props.error}</div>;
+  }
+  if (props.message) {
+    return <div className="notice notice--success" role="status">{props.message}</div>;
+  }
+  return null;
 }

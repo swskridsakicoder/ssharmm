@@ -20,6 +20,28 @@ export function formatCompactDate(value: string) {
   return new Intl.DateTimeFormat("ru-RU", { day: "2-digit", month: "2-digit", year: "numeric" }).format(new Date(value));
 }
 
+export function formatShortDate(value: string) {
+  return new Intl.DateTimeFormat("ru-RU", { day: "numeric", month: "short", year: "numeric" }).format(new Date(value));
+}
+
+export function formatCount(value: number | null | undefined) {
+  return new Intl.NumberFormat("ru-RU", { notation: "compact", maximumFractionDigits: 1 }).format(value ?? 0);
+}
+
+export function formatBytes(bytes: number) {
+  if (!Number.isFinite(bytes) || bytes <= 0) return "0 –ë";
+  const units = ["–ë", "–ö–ë", "–ú–ë", "–ì–ë"];
+  const index = Math.min(Math.floor(Math.log(bytes) / Math.log(1024)), units.length - 1);
+  const size = bytes / 1024 ** index;
+  return `${size.toFixed(index === 0 || size >= 10 ? 0 : 1)} ${units[index]}`;
+}
+
+export function safeNext(value: string | string[] | undefined, fallback = "/dashboard") {
+  const next = Array.isArray(value) ? value[0] : value;
+  if (!next || !next.startsWith("/") || next.startsWith("//") || next.startsWith("/\\")) return fallback;
+  return next;
+}
+
 export function initials(name: string) {
   return name
     .split(/\s+/)
@@ -33,18 +55,18 @@ export function slugify(value: string) {
   return value
     .toLowerCase()
     .trim()
-    .replace(/∏/g, "e")
-    .replace(/È/g, "i")
-    .replace(/[¸˙]/g, "")
-    .replace(/[^a-z0-9‡-ˇ\s-]/g, "")
+    .replace(/—ë/g, "e")
+    .replace(/–π/g, "i")
+    .replace(/[—å—ä]/g, "")
+    .replace(/[^a-z0-9–∞-—è\s-]/g, "")
     .replace(/\s+/g, "-")
     .replace(/-+/g, "-")
     .replace(/^-|-$/g, "")
-    .replace(/[‡-ˇ]/g, (char) => {
+    .replace(/[–∞-—è]/g, (char) => {
       const map: Record<string, string> = {
-        ‡: "a", ·: "b", ‚: "v", „: "g", ‰: "d", Â: "e", Ê: "zh", Á: "z", Ë: "i", Í: "k", Î: "l", Ï: "m",
-        Ì: "n", Ó: "o", Ô: "p", : "r", Ò: "s", Ú: "t", Û: "u", Ù: "f", ı: "h", ˆ: "ts", ˜: "ch", ¯: "sh",
-        ˘: "sch", ˚: "y", ˝: "e", ˛: "yu", ˇ: "ya",
+        –∞: "a", –±: "b", –≤: "v", –≥: "g", –¥: "d", –µ: "e", –∂: "zh", –∑: "z", –∏: "i", –∫: "k", –ª: "l", –º: "m",
+        –Ω: "n", –æ: "o", –ø: "p", —Ä: "r", —Å: "s", —Ç: "t", —É: "u", —Ñ: "f", —Ö: "h", —Ü: "ts", —á: "ch", —à: "sh",
+        —â: "sch", —ã: "y", —ç: "e", —é: "yu", —è: "ya",
       };
       return map[char] ?? char;
     })
@@ -61,5 +83,5 @@ export function uniqueSlug(base: string, taken: Set<string>) {
 
 export function truncate(text: string, max = 140) {
   if (text.length <= max) return text;
-  return `${text.slice(0, max - 1).trimEnd()}Ö`;
+  return `${text.slice(0, max - 1).trimEnd()}‚Ä¶`;
 }

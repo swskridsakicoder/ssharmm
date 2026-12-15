@@ -2,7 +2,7 @@
 import { useState } from "react";
 import { useRouter } from "next/navigation";
 
-const labels = { draft: "Черновик", public: "Публичный", hidden: "Скрыт" } as const;
+const labels = { draft: "Р§РµСЂРЅРѕРІРёРє", public: "РџСѓР±Р»РёС‡РЅС‹Р№", hidden: "РЎРєСЂС‹С‚" } as const;
 
 export function ProfileStatusControl({ profileId, status }: { profileId: string; status: "draft" | "public" | "hidden" }) {
   const [value, setValue] = useState(status);
@@ -17,7 +17,7 @@ export function ProfileStatusControl({ profileId, status }: { profileId: string;
   }
   return (
     <label className="status-control">
-      <span className="sr-only">Статус</span>
+      <span className="sr-only">РЎС‚Р°С‚СѓСЃ</span>
       <select value={value} onChange={(e) => change(e.target.value as typeof status)} disabled={busy}>
         {Object.entries(labels).map(([k, label]) => <option key={k} value={k}>{label}</option>)}
       </select>

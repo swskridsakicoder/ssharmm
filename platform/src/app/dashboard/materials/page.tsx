@@ -9,9 +9,9 @@ export default async function DashboardMaterialsPage() {
   const assets = await getMediaAssets(user.id);
   return (
     <div>
-      <div className="eyebrow" style={{ marginBottom: 12 }}>Материалы</div>
-      <h1 className="section__title" style={{ marginBottom: 28 }}>Файлы вашего аккаунта</h1>
-      <p className="section__note" style={{ marginBottom: 24 }}>Это все загруженные вами файлы. Можно загрузить новый файл или удалить лишний.</p>
+      <div className="eyebrow" style={{ marginBottom: 12 }}>РњР°С‚РµСЂРёР°Р»С‹</div>
+      <h1 className="section__title" style={{ marginBottom: 28 }}>Р¤Р°Р№Р»С‹ РІР°С€РµРіРѕ Р°РєРєР°СѓРЅС‚Р°</h1>
+      <p className="section__note" style={{ marginBottom: 24 }}>Р­С‚Рѕ РІСЃРµ Р·Р°РіСЂСѓР¶РµРЅРЅС‹Рµ РІР°РјРё С„Р°Р№Р»С‹. РњРѕР¶РЅРѕ Р·Р°РіСЂСѓР·РёС‚СЊ РЅРѕРІС‹Р№ С„Р°Р№Р» РёР»Рё СѓРґР°Р»РёС‚СЊ Р»РёС€РЅРёР№.</p>
       <MediaLibrary initialAssets={assets} />
     </div>
   );

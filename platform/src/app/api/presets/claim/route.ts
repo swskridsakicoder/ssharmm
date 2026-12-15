@@ -16,10 +16,10 @@ export async function POST(request: Request) {
   const parsed = await parseJson(request, schema);
   if (!parsed.ok) return parsed.response;
   const preset = findPreset(parsed.data.presetId);
-  if (!preset) return jsonError("Шаблон не найден", 404);
+  if (!preset) return jsonError("РЁР°Р±Р»РѕРЅ РЅРµ РЅР°Р№РґРµРЅ", 404);
 
   const bytes = presetBytes(preset.id);
-  if (!bytes) return jsonError("Шаблон не найден", 404);
+  if (!bytes) return jsonError("РЁР°Р±Р»РѕРЅ РЅРµ РЅР°Р№РґРµРЅ", 404);
   const key = `presets/${new Date().toISOString().slice(0, 7)}/${randomUUID()}.svg`;
   await storeBytes(key, bytes);
   const rows = await query<MediaAsset>(

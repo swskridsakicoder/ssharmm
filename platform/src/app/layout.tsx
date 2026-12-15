@@ -11,16 +11,16 @@ const mono = IBM_Plex_Mono({ subsets: ["latin", "latin-ext", "cyrillic", "cyrill
 
 export const metadata: Metadata = {
   metadataBase: new URL(appUrl()),
-  title: { default: "{sharm} — портфолио креативных профессионалов", template: "%s — {sharm}" },
-  description: "Платформа-портфолио для компаний, музыкантов, 3D-художников и креативных команд. Реальные профили, проекты и контакты.",
-  openGraph: { title: "{sharm}", description: "Портфолио креативных профессионалов и компаний.", type: "website", locale: "ru_RU" },
+  title: { default: "{sharm} вЂ” РїРѕСЂС‚С„РѕР»РёРѕ РєСЂРµР°С‚РёРІРЅС‹С… РїСЂРѕС„РµСЃСЃРёРѕРЅР°Р»РѕРІ", template: "%s вЂ” {sharm}" },
+  description: "РџР»Р°С‚С„РѕСЂРјР°-РїРѕСЂС‚С„РѕР»РёРѕ РґР»СЏ РєРѕРјРїР°РЅРёР№, РјСѓР·С‹РєР°РЅС‚РѕРІ, 3D-С…СѓРґРѕР¶РЅРёРєРѕРІ Рё РєСЂРµР°С‚РёРІРЅС‹С… РєРѕРјР°РЅРґ. Р РµР°Р»СЊРЅС‹Рµ РїСЂРѕС„РёР»Рё, РїСЂРѕРµРєС‚С‹ Рё РєРѕРЅС‚Р°РєС‚С‹.",
+  openGraph: { title: "{sharm}", description: "РџРѕСЂС‚С„РѕР»РёРѕ РєСЂРµР°С‚РёРІРЅС‹С… РїСЂРѕС„РµСЃСЃРёРѕРЅР°Р»РѕРІ Рё РєРѕРјРїР°РЅРёР№.", type: "website", locale: "ru_RU" },
 };
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
     <html lang="ru" className={`${body.variable} ${display.variable} ${mono.variable}`}>
       <body>
-        <a className="skip-link" href="#content">К содержанию</a>
+        <a className="skip-link" href="#content">Рљ СЃРѕРґРµСЂР¶Р°РЅРёСЋ</a>
         <SiteHeader />
         <main id="content">{children}</main>
         <SiteFooter />
