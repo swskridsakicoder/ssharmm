@@ -1,3 +1,5 @@
+import { storageConfig } from "../src/lib/storage/config";
+
 const errors: string[] = [];
 const isVercel = Boolean(process.env.VERCEL);
 
@@ -14,24 +16,23 @@ if (!publicUrl) {
   errors.push("APP_URL обязателен: публичный адрес сайта.");
 }
 
+const storage = storageConfig();
+
+if (storage.driver === "S3" && !storage.bucket) {
+  errors.push("S3_BUCKET обязателен для S3-хранилища.");
+}
+
 if (isVercel) {
-  if (process.env.STORAGE_DRIVER !== "S3") {
-    errors.push("STORAGE_DRIVER=S3 обязателен на Vercel: локальный диск не сохраняет файлы.");
-  }
-  if (process.env.STORAGE_DRIVER === "S3" && !process.env.S3_BUCKET?.trim()) {
-    errors.push("S3_BUCKET обязателен для S3-хранилища.");
+  if (storage.driver !== "S3") {
+    errors.push("На Vercel нужно S3-хранилище: подключите Neon Storage (AWS_ENDPOINT_URL_S3) или задайте STORAGE_DRIVER=S3.");
   }
   if (Number(process.env.MAX_UPLOAD_MB || 4) > 4) {
     console.warn("MAX_UPLOAD_MB > 4 МБ. Vercel ограничивает тело запроса ~4.5 МБ; большие файлы будут отклонены.");
   }
 }
 
-if (process.env.STORAGE_DRIVER === "S3") {
-  const hasKeyId = Boolean(process.env.S3_ACCESS_KEY_ID?.trim());
-  const hasSecret = Boolean(process.env.S3_SECRET_ACCESS_KEY?.trim());
-  if (hasKeyId !== hasSecret) {
-    errors.push("S3_ACCESS_KEY_ID и S3_SECRET_ACCESS_KEY задаются вместе.");
-  }
+if (storage.driver === "S3" && Boolean(storage.accessKeyId) !== Boolean(storage.secretAccessKey)) {
+  errors.push("Ключ доступа S3 и секрет задаются вместе (S3_* или AWS_*).");
 }
 
 if (errors.length) {
