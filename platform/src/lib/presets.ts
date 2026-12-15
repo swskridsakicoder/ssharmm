@@ -26,18 +26,18 @@ const data: Record<string, string> = {
   "cover-matrix": c("#151515",`<g fill="#f3f2ee" fill-opacity=".09" font-family="monospace" font-size="22">${Array.from({length:10},(_,r)=>Array.from({length:18},(_,col)=>`<text x="${40+col*64}" y="${70+r*62}">${((r*7+col*13)%2)===0?"01":"10"}</text>`).join("")).join("")}</g><rect x="820" y="120" width="240" height="240" fill="none" stroke="#ff5e3a" stroke-width="3"/>`),
 };
 export const presets: Preset[] = [
-  { id: "avatar-grid", label: "Ñåòêà", kind: "avatar", path: "avatar-grid.svg", width: 320, height: 320 },
-  { id: "avatar-orbit", label: "Îðáèòà", kind: "avatar", path: "avatar-orbit.svg", width: 320, height: 320 },
-  { id: "avatar-waves", label: "Âîëíû", kind: "avatar", path: "avatar-waves.svg", width: 320, height: 320 },
-  { id: "avatar-blocks", label: "Áëîêè", kind: "avatar", path: "avatar-blocks.svg", width: 320, height: 320 },
-  { id: "avatar-arc", label: "Àðêà", kind: "avatar", path: "avatar-arc.svg", width: 320, height: 320 },
-  { id: "avatar-dots", label: "Òî÷êè", kind: "avatar", path: "avatar-dots.svg", width: 320, height: 320 },
-  { id: "cover-atlas", label: "Àòëàñ", kind: "cover", path: "cover-atlas.svg", width: 1200, height: 700 },
-  { id: "cover-signal", label: "Ñèãíàë", kind: "cover", path: "cover-signal.svg", width: 1200, height: 700 },
-  { id: "cover-field", label: "Ïîëå", kind: "cover", path: "cover-field.svg", width: 1200, height: 700 },
-  { id: "cover-archive", label: "Àðõèâ", kind: "cover", path: "cover-archive.svg", width: 1200, height: 700 },
-  { id: "cover-orbit-cover", label: "Îðáèòà", kind: "cover", path: "cover-orbit-cover.svg", width: 1200, height: 700 },
-  { id: "cover-matrix", label: "Ìàòðèöà", kind: "cover", path: "cover-matrix.svg", width: 1200, height: 700 },
+  { id: "avatar-grid", label: "Ð¡ÐµÑ‚ÐºÐ°", kind: "avatar", path: "avatar-grid.svg", width: 320, height: 320 },
+  { id: "avatar-orbit", label: "ÐžÑ€Ð±Ð¸Ñ‚Ð°", kind: "avatar", path: "avatar-orbit.svg", width: 320, height: 320 },
+  { id: "avatar-waves", label: "Ð’Ð¾Ð»Ð½Ñ‹", kind: "avatar", path: "avatar-waves.svg", width: 320, height: 320 },
+  { id: "avatar-blocks", label: "Ð‘Ð»Ð¾ÐºÐ¸", kind: "avatar", path: "avatar-blocks.svg", width: 320, height: 320 },
+  { id: "avatar-arc", label: "ÐÑ€ÐºÐ°", kind: "avatar", path: "avatar-arc.svg", width: 320, height: 320 },
+  { id: "avatar-dots", label: "Ð¢Ð¾Ñ‡ÐºÐ¸", kind: "avatar", path: "avatar-dots.svg", width: 320, height: 320 },
+  { id: "cover-atlas", label: "ÐÑ‚Ð»Ð°Ñ", kind: "cover", path: "cover-atlas.svg", width: 1200, height: 700 },
+  { id: "cover-signal", label: "Ð¡Ð¸Ð³Ð½Ð°Ð»", kind: "cover", path: "cover-signal.svg", width: 1200, height: 700 },
+  { id: "cover-field", label: "ÐŸÐ¾Ð»Ðµ", kind: "cover", path: "cover-field.svg", width: 1200, height: 700 },
+  { id: "cover-archive", label: "ÐÑ€Ñ…Ð¸Ð²", kind: "cover", path: "cover-archive.svg", width: 1200, height: 700 },
+  { id: "cover-orbit-cover", label: "ÐžÑ€Ð±Ð¸Ñ‚Ð°", kind: "cover", path: "cover-orbit-cover.svg", width: 1200, height: 700 },
+  { id: "cover-matrix", label: "ÐœÐ°Ñ‚Ñ€Ð¸Ñ†Ð°", kind: "cover", path: "cover-matrix.svg", width: 1200, height: 700 },
 ];
 export function findPreset(id: string) { return presets.find((preset) => preset.id === id); }
 export function presetBytes(id: string) { const d = data[id]; return d ? Buffer.from(decodeURIComponent(d.split(",")[1]), "utf8") : null; }

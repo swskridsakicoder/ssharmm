@@ -10,8 +10,8 @@ export default async function DashboardFavoritesPage() {
   const profiles = await getFavoriteProfiles(user.id);
   return (
     <div>
-      <div className="eyebrow" style={{ marginBottom: 12 }}>Избранное</div>
-      <h1 className="section__title" style={{ marginBottom: 28 }}>Профили, которые вы сохранили</h1>
+      <div className="eyebrow" style={{ marginBottom: 12 }}>РР·Р±СЂР°РЅРЅРѕРµ</div>
+      <h1 className="section__title" style={{ marginBottom: 28 }}>РџСЂРѕС„РёР»Рё, РєРѕС‚РѕСЂС‹Рµ РІС‹ СЃРѕС…СЂР°РЅРёР»Рё</h1>
       <div className="grid-3">
         {profiles.map((profile) => (
           <Link key={profile.id} href={`/${profile.type_slug}/${profile.slug}`} className="card card--pad">
@@ -26,7 +26,7 @@ export default async function DashboardFavoritesPage() {
           </Link>
         ))}
       </div>
-      {!profiles.length && <div className="empty" style={{ marginTop: 18 }}>В избранном пока пусто. Откройте каталог и нажмите «В избранное».</div>}
+      {!profiles.length && <div className="empty" style={{ marginTop: 18 }}>Р’ РёР·Р±СЂР°РЅРЅРѕРј РїРѕРєР° РїСѓСЃС‚Рѕ. РћС‚РєСЂРѕР№С‚Рµ РєР°С‚Р°Р»РѕРі Рё РЅР°Р¶РјРёС‚Рµ В«Р’ РёР·Р±СЂР°РЅРЅРѕРµВ».</div>}
     </div>
   );
 }

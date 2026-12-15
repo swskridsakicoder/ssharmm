@@ -33,18 +33,18 @@ export function slugify(value: string) {
   return value
     .toLowerCase()
     .trim()
-    .replace(/¸/g, "e")
-    .replace(/é/g, "i")
-    .replace(/[üú]/g, "")
-    .replace(/[^a-z0-9à-ÿ\s-]/g, "")
+    .replace(/Ñ‘/g, "e")
+    .replace(/Ğ¹/g, "i")
+    .replace(/[ÑŒÑŠ]/g, "")
+    .replace(/[^a-z0-9Ğ°-Ñ\s-]/g, "")
     .replace(/\s+/g, "-")
     .replace(/-+/g, "-")
     .replace(/^-|-$/g, "")
-    .replace(/[à-ÿ]/g, (char) => {
+    .replace(/[Ğ°-Ñ]/g, (char) => {
       const map: Record<string, string> = {
-        à: "a", á: "b", â: "v", ã: "g", ä: "d", å: "e", æ: "zh", ç: "z", è: "i", ê: "k", ë: "l", ì: "m",
-        í: "n", î: "o", ï: "p", ğ: "r", ñ: "s", ò: "t", ó: "u", ô: "f", õ: "h", ö: "ts", ÷: "ch", ø: "sh",
-        ù: "sch", û: "y", ı: "e", ş: "yu", ÿ: "ya",
+        Ğ°: "a", Ğ±: "b", Ğ²: "v", Ğ³: "g", Ğ´: "d", Ğµ: "e", Ğ¶: "zh", Ğ·: "z", Ğ¸: "i", Ğº: "k", Ğ»: "l", Ğ¼: "m",
+        Ğ½: "n", Ğ¾: "o", Ğ¿: "p", Ñ€: "r", Ñ: "s", Ñ‚: "t", Ñƒ: "u", Ñ„: "f", Ñ…: "h", Ñ†: "ts", Ñ‡: "ch", Ñˆ: "sh",
+        Ñ‰: "sch", Ñ‹: "y", Ñ: "e", Ñ: "yu", Ñ: "ya",
       };
       return map[char] ?? char;
     })
@@ -61,5 +61,5 @@ export function uniqueSlug(base: string, taken: Set<string>) {
 
 export function truncate(text: string, max = 140) {
   if (text.length <= max) return text;
-  return `${text.slice(0, max - 1).trimEnd()}…`;
+  return `${text.slice(0, max - 1).trimEnd()}â€¦`;
 }

@@ -4,10 +4,10 @@ import { getNotifications } from "@/lib/data/account";
 import { AuthControls } from "./auth-controls";
 
 const nav = [
-  { href: "/catalog", label: "Каталог" },
-  { href: "/catalog?type=company", label: "Компании" },
-  { href: "/catalog?type=musician", label: "Музыканты" },
-  { href: "/catalog?type=3d-artist", label: "3D-художники" },
+  { href: "/catalog", label: "РљР°С‚Р°Р»РѕРі" },
+  { href: "/catalog?type=company", label: "РљРѕРјРїР°РЅРёРё" },
+  { href: "/catalog?type=musician", label: "РњСѓР·С‹РєР°РЅС‚С‹" },
+  { href: "/catalog?type=3d-artist", label: "3D-С…СѓРґРѕР¶РЅРёРєРё" },
 ];
 
 export async function SiteHeader() {
@@ -18,10 +18,10 @@ export async function SiteHeader() {
   return (
     <header className="site-header">
       <div className="container site-header__inner">
-        <Link href="/" className="brand" aria-label="{sharm} — на главную">
+        <Link href="/" className="brand" aria-label="{sharm} вЂ” РЅР° РіР»Р°РІРЅСѓСЋ">
           <span className="brand__mark">{"{sharm}"}</span>
         </Link>
-        <nav className="site-header__nav" aria-label="Основная навигация">
+        <nav className="site-header__nav" aria-label="РћСЃРЅРѕРІРЅР°СЏ РЅР°РІРёРіР°С†РёСЏ">
           {nav.map((item) => <Link key={item.href} href={item.href} className="nav-link">{item.label}</Link>)}
         </nav>
         <AuthControls signedIn={Boolean(user)} displayName={user?.display_name} unread={unread} />

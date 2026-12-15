@@ -7,20 +7,20 @@ import { LayoutDashboard, UserCircle2, FolderKanban, ImageIcon, MessageSquare, H
 import { cn } from "@/lib/utils";
 
 const items = [
-  { href: "/dashboard", label: "Обзор", icon: LayoutDashboard },
-  { href: "/dashboard/profiles/new", label: "Создать профиль", icon: UserCircle2 },
-  { href: "/dashboard/projects", label: "Мои проекты", icon: FolderKanban },
-  { href: "/dashboard/materials", label: "Материалы", icon: ImageIcon },
-  { href: "/dashboard/comments", label: "Мои комментарии", icon: MessageSquare },
-  { href: "/dashboard/favorites", label: "Избранное", icon: Heart },
-  { href: "/dashboard/notifications", label: "Уведомления", icon: Bell },
-  { href: "/dashboard/settings", label: "Настройки", icon: Settings },
+  { href: "/dashboard", label: "РћР±Р·РѕСЂ", icon: LayoutDashboard },
+  { href: "/dashboard/profiles/new", label: "РЎРѕР·РґР°С‚СЊ РїСЂРѕС„РёР»СЊ", icon: UserCircle2 },
+  { href: "/dashboard/projects", label: "РњРѕРё РїСЂРѕРµРєС‚С‹", icon: FolderKanban },
+  { href: "/dashboard/materials", label: "РњР°С‚РµСЂРёР°Р»С‹", icon: ImageIcon },
+  { href: "/dashboard/comments", label: "РњРѕРё РєРѕРјРјРµРЅС‚Р°СЂРёРё", icon: MessageSquare },
+  { href: "/dashboard/favorites", label: "РР·Р±СЂР°РЅРЅРѕРµ", icon: Heart },
+  { href: "/dashboard/notifications", label: "РЈРІРµРґРѕРјР»РµРЅРёСЏ", icon: Bell },
+  { href: "/dashboard/settings", label: "РќР°СЃС‚СЂРѕР№РєРё", icon: Settings },
 ];
 
 export function DashboardNav({ isAdmin, unread }: { isAdmin: boolean; unread: number }) {
   const path = usePathname();
   return (
-    <nav className="dash-nav" aria-label="Личный кабинет">
+    <nav className="dash-nav" aria-label="Р›РёС‡РЅС‹Р№ РєР°Р±РёРЅРµС‚">
       {items.map((item) => {
         const active = path === item.href || (item.href !== "/dashboard" && path.startsWith(item.href));
         const Icon = item.icon;
@@ -34,7 +34,7 @@ export function DashboardNav({ isAdmin, unread }: { isAdmin: boolean; unread: nu
       })}
       {isAdmin && (
         <Link href="/dashboard/moderation" className={cn("dash-nav__link", path.startsWith("/dashboard/moderation") && "is-active")}>
-          <Shield size={18} aria-hidden="true" /><span>Модерация</span>
+          <Shield size={18} aria-hidden="true" /><span>РњРѕРґРµСЂР°С†РёСЏ</span>
         </Link>
       )}
     </nav>
@@ -50,22 +50,22 @@ export function AuthControls({ signedIn, displayName, unread }: { signedIn: bool
   if (!signedIn) {
     return (
       <div className="auth-controls">
-        <Link className="btn btn--ghost" href="/login">Войти</Link>
-        <Link className="btn btn--primary" href="/register">Регистрация</Link>
+        <Link className="btn btn--ghost" href="/login">Р’РѕР№С‚Рё</Link>
+        <Link className="btn btn--primary" href="/register">Р РµРіРёСЃС‚СЂР°С†РёСЏ</Link>
       </div>
     );
   }
   return (
     <div className="auth-controls">
-      <Link className="icon-link" href="/dashboard/notifications" aria-label="Уведомления">
+      <Link className="icon-link" href="/dashboard/notifications" aria-label="РЈРІРµРґРѕРјР»РµРЅРёСЏ">
         <Bell size={20} aria-hidden="true" />
         {unread > 0 && <span className="icon-link__dot" aria-hidden="true" />}
       </Link>
-      <Link className="user-pill" href="/dashboard" aria-label="Личный кабинет">
+      <Link className="user-pill" href="/dashboard" aria-label="Р›РёС‡РЅС‹Р№ РєР°Р±РёРЅРµС‚">
         <span className="user-pill__avatar">{(displayName || "U").slice(0, 1).toUpperCase()}</span>
-        <span className="user-pill__name">{displayName || "Кабинет"}</span>
+        <span className="user-pill__name">{displayName || "РљР°Р±РёРЅРµС‚"}</span>
       </Link>
-      <button type="button" className="btn btn--ghost" onClick={logout} disabled={busy}>{busy ? "Выход…" : "Выйти"}</button>
+      <button type="button" className="btn btn--ghost" onClick={logout} disabled={busy}>{busy ? "Р’С‹С…РѕРґвЂ¦" : "Р’С‹Р№С‚Рё"}</button>
     </div>
   );
 }

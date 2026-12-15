@@ -23,10 +23,10 @@ export async function POST(request: Request) {
       const authUser = process.env.SMTP_USER;
       const pass = process.env.SMTP_PASS;
       const transport = nodemailer.createTransport({ host, port, secure: port === 465, auth: authUser && pass ? { user: authUser, pass } : undefined });
-      await transport.sendMail({ from: process.env.MAIL_FROM || "no-reply@portfolio.local", to: parsed.data.email, subject: "Восстановление пароля — {sharm}", text: `Ссылка для сброса (действует 1 час):\n${link}` }).catch(() => null);
+      await transport.sendMail({ from: process.env.MAIL_FROM || "no-reply@portfolio.local", to: parsed.data.email, subject: "Р’РѕСЃСЃС‚Р°РЅРѕРІР»РµРЅРёРµ РїР°СЂРѕР»СЏ вЂ” {sharm}", text: `РЎСЃС‹Р»РєР° РґР»СЏ СЃР±СЂРѕСЃР° (РґРµР№СЃС‚РІСѓРµС‚ 1 С‡Р°СЃ):\n${link}` }).catch(() => null);
     } else {
       console.info(`[mail] Password reset for ${parsed.data.email}: ${link}`);
     }
   }
-  return NextResponse.json({ ok: true, message: "Если аккаунт с этим email существует, ссылка для сброса отправлена." });
+  return NextResponse.json({ ok: true, message: "Р•СЃР»Рё Р°РєРєР°СѓРЅС‚ СЃ СЌС‚РёРј email СЃСѓС‰РµСЃС‚РІСѓРµС‚, СЃСЃС‹Р»РєР° РґР»СЏ СЃР±СЂРѕСЃР° РѕС‚РїСЂР°РІР»РµРЅР°." });
 }

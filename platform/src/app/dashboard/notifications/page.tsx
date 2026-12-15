@@ -9,8 +9,8 @@ export default async function DashboardNotificationsPage() {
   const notifications = await getNotifications(user.id);
   return (
     <div>
-      <div className="eyebrow" style={{ marginBottom: 12 }}>Уведомления</div>
-      <h1 className="section__title" style={{ marginBottom: 28 }}>Что нового</h1>
+      <div className="eyebrow" style={{ marginBottom: 12 }}>РЈРІРµРґРѕРјР»РµРЅРёСЏ</div>
+      <h1 className="section__title" style={{ marginBottom: 28 }}>Р§С‚Рѕ РЅРѕРІРѕРіРѕ</h1>
       <NotificationsPanel initialItems={notifications} />
     </div>
   );

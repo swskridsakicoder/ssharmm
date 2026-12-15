@@ -9,9 +9,9 @@ import { redirect } from "next/navigation";
 import { getUserProfiles } from "@/lib/data/profiles";
 import { formatDate } from "@/lib/utils";
 
-export const metadata: Metadata = { title: "Мои профили", robots: { index: false, follow: false } };
+export const metadata: Metadata = { title: "РњРѕРё РїСЂРѕС„РёР»Рё", robots: { index: false, follow: false } };
 
-const statusLabel = { draft: "Черновик", public: "Публичный", hidden: "Скрыт" } as const;
+const statusLabel = { draft: "Р§РµСЂРЅРѕРІРёРє", public: "РџСѓР±Р»РёС‡РЅС‹Р№", hidden: "РЎРєСЂС‹С‚" } as const;
 
 export default async function DashboardPage({ searchParams }: { searchParams: Promise<{ created?: string; welcome?: string }> }) {
   const user = await getCurrentUser();
@@ -23,21 +23,21 @@ export default async function DashboardPage({ searchParams }: { searchParams: Pr
     <>
       <ThankYouOverlay
         open={Boolean(params.welcome)}
-        description="Аккаунт создан. Теперь создайте первый профиль — он появится в каталоге {sharm}."
-        note="Профиль можно оформить как компанию, музыканта, автора или студию."
-        primary={{ href: "/dashboard/profiles/new", label: "Создать профиль" }}
-        secondary={{ href: "/catalog", label: "Смотреть каталог" }}
+        description="РђРєРєР°СѓРЅС‚ СЃРѕР·РґР°РЅ. РўРµРїРµСЂСЊ СЃРѕР·РґР°Р№С‚Рµ РїРµСЂРІС‹Р№ РїСЂРѕС„РёР»СЊ вЂ” РѕРЅ РїРѕСЏРІРёС‚СЃСЏ РІ РєР°С‚Р°Р»РѕРіРµ {sharm}."
+        note="РџСЂРѕС„РёР»СЊ РјРѕР¶РЅРѕ РѕС„РѕСЂРјРёС‚СЊ РєР°Рє РєРѕРјРїР°РЅРёСЋ, РјСѓР·С‹РєР°РЅС‚Р°, Р°РІС‚РѕСЂР° РёР»Рё СЃС‚СѓРґРёСЋ."
+        primary={{ href: "/dashboard/profiles/new", label: "РЎРѕР·РґР°С‚СЊ РїСЂРѕС„РёР»СЊ" }}
+        secondary={{ href: "/catalog", label: "РЎРјРѕС‚СЂРµС‚СЊ РєР°С‚Р°Р»РѕРі" }}
       />
       <div style={{ display: "flex", justifyContent: "space-between", alignItems: "start", gap: 20, marginBottom: 28 }}>
         <div>
-          <div className="eyebrow">Обзор</div>
-          <h1 style={{ fontSize: "clamp(36px, 5vw, 64px)" }}>Мои профили</h1>
-          <p style={{ color: "var(--muted)", marginTop: 10 }}>Управляйте своими профилями и публикуйте их в каталоге.</p>
+          <div className="eyebrow">РћР±Р·РѕСЂ</div>
+          <h1 style={{ fontSize: "clamp(36px, 5vw, 64px)" }}>РњРѕРё РїСЂРѕС„РёР»Рё</h1>
+          <p style={{ color: "var(--muted)", marginTop: 10 }}>РЈРїСЂР°РІР»СЏР№С‚Рµ СЃРІРѕРёРјРё РїСЂРѕС„РёР»СЏРјРё Рё РїСѓР±Р»РёРєСѓР№С‚Рµ РёС… РІ РєР°С‚Р°Р»РѕРіРµ.</p>
         </div>
-        <Link className="btn" href="/dashboard/profiles/new" data-testid="dashboard-create-profile">Новый профиль</Link>
+        <Link className="btn" href="/dashboard/profiles/new" data-testid="dashboard-create-profile">РќРѕРІС‹Р№ РїСЂРѕС„РёР»СЊ</Link>
       </div>
 
-      {params.created && <div className="notice notice--success" style={{ marginBottom: 20 }}>Профиль создан. Можно добавить проекты и опубликовать его.</div>}
+      {params.created && <div className="notice notice--success" style={{ marginBottom: 20 }}>РџСЂРѕС„РёР»СЊ СЃРѕР·РґР°РЅ. РњРѕР¶РЅРѕ РґРѕР±Р°РІРёС‚СЊ РїСЂРѕРµРєС‚С‹ Рё РѕРїСѓР±Р»РёРєРѕРІР°С‚СЊ РµРіРѕ.</div>}
 
       {profiles.length ? (
         <div style={{ display: "grid", gap: 16 }} data-testid="managed-profiles">
@@ -46,30 +46,30 @@ export default async function DashboardPage({ searchParams }: { searchParams: Pr
               <AssetImage assetId={profile.cover_asset_id} alt="" className="managed-profile__cover" fallback={profile.name} />
               <div className="managed-profile__body">
                 <div className="managed-profile__head">
-                  <AssetImage assetId={profile.avatar_asset_id} alt={`Аватар ${profile.name}`} className="managed-profile__avatar" fallback={profile.name} />
+                  <AssetImage assetId={profile.avatar_asset_id} alt={`РђРІР°С‚Р°СЂ ${profile.name}`} className="managed-profile__avatar" fallback={profile.name} />
                   <div>
                     <div className="eyebrow">{profile.type_name}{profile.category_name ? ` / ${profile.category_name}` : ""}</div>
                     <h2 style={{ fontSize: 26 }}>{profile.name}</h2>
                   </div>
                 </div>
                 <div className="managed-profile__stats">
-                  <span>Проекты: {profile.project_count}</span>
-                  <span>Комментарии: {profile.comment_count}</span>
-                  <span>Обновлён: {formatDate(profile.updated_at)}</span>
+                  <span>РџСЂРѕРµРєС‚С‹: {profile.project_count}</span>
+                  <span>РљРѕРјРјРµРЅС‚Р°СЂРёРё: {profile.comment_count}</span>
+                  <span>РћР±РЅРѕРІР»С‘РЅ: {formatDate(profile.updated_at)}</span>
                 </div>
                 <div className="managed-profile__actions">
                   <span className={`tag ${profile.status === "public" ? "tag--accent" : ""}`}>{statusLabel[profile.status]}</span>
                   <ProfileStatusControl profileId={profile.id} status={profile.status} />
-                  <Link className="btn btn--sm btn--light" href={`/dashboard/profiles/${profile.id}`}>Редактировать</Link>
-                  {profile.status === "public" && <Link className="btn btn--sm btn--ghost" href={`/${profile.type_slug}/${profile.slug}`}>Смотреть</Link>}
-                  <DeleteButton endpoint="/api/profile" id={profile.id} label="Удалить" confirmText={`Удалить профиль «${profile.name}» и все его проекты?`} />
+                  <Link className="btn btn--sm btn--light" href={`/dashboard/profiles/${profile.id}`}>Р РµРґР°РєС‚РёСЂРѕРІР°С‚СЊ</Link>
+                  {profile.status === "public" && <Link className="btn btn--sm btn--ghost" href={`/${profile.type_slug}/${profile.slug}`}>РЎРјРѕС‚СЂРµС‚СЊ</Link>}
+                  <DeleteButton endpoint="/api/profile" id={profile.id} label="РЈРґР°Р»РёС‚СЊ" confirmText={`РЈРґР°Р»РёС‚СЊ РїСЂРѕС„РёР»СЊ В«${profile.name}В» Рё РІСЃРµ РµРіРѕ РїСЂРѕРµРєС‚С‹?`} />
                 </div>
               </div>
             </article>
           ))}
         </div>
       ) : (
-        <div className="empty"><div className="empty__title">Профилей пока нет</div>Создайте первый профиль — компанию, музыканта, автора или студию.</div>
+        <div className="empty"><div className="empty__title">РџСЂРѕС„РёР»РµР№ РїРѕРєР° РЅРµС‚</div>РЎРѕР·РґР°Р№С‚Рµ РїРµСЂРІС‹Р№ РїСЂРѕС„РёР»СЊ вЂ” РєРѕРјРїР°РЅРёСЋ, РјСѓР·С‹РєР°РЅС‚Р°, Р°РІС‚РѕСЂР° РёР»Рё СЃС‚СѓРґРёСЋ.</div>
       )}
     </>
   );

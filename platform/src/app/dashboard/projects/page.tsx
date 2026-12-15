@@ -11,8 +11,8 @@ export default async function DashboardProjectsPage() {
   return (
     <div>
       <div style={{ display: "flex", justifyContent: "space-between", gap: 16, alignItems: "end", flexWrap: "wrap", marginBottom: 28 }}>
-        <div><div className="eyebrow" style={{ marginBottom: 12 }}>Мои проекты</div><h1 className="section__title">Работы и кейсы</h1></div>
-        <Link className="btn btn--primary" href="/dashboard/projects/new">Добавить проект</Link>
+        <div><div className="eyebrow" style={{ marginBottom: 12 }}>РњРѕРё РїСЂРѕРµРєС‚С‹</div><h1 className="section__title">Р Р°Р±РѕС‚С‹ Рё РєРµР№СЃС‹</h1></div>
+        <Link className="btn btn--primary" href="/dashboard/projects/new">Р”РѕР±Р°РІРёС‚СЊ РїСЂРѕРµРєС‚</Link>
       </div>
       <div className="list">
         {projects.map((project) => (
@@ -21,12 +21,12 @@ export default async function DashboardProjectsPage() {
               <div style={{ width: 84, height: 64, borderRadius: 6, overflow: "hidden", background: "#eceae6", flex: "none" }}>
                 <AssetImage src={project.cover_url} alt={project.title} preset="cover-atlas" width={168} height={128} style={{ width: "100%", height: "100%", objectFit: "cover" }} />
               </div>
-              <div><div className="list__title">{project.title}</div><div className="muted">{project.profile_name} · {project.is_published ? "опубликован" : "черновик"}</div></div>
+              <div><div className="list__title">{project.title}</div><div className="muted">{project.profile_name} В· {project.is_published ? "РѕРїСѓР±Р»РёРєРѕРІР°РЅ" : "С‡РµСЂРЅРѕРІРёРє"}</div></div>
             </div>
-            <div className="eyebrow">Открыть</div>
+            <div className="eyebrow">РћС‚РєСЂС‹С‚СЊ</div>
           </Link>
         ))}
-        {!projects.length && <div className="empty">Проектов пока нет.</div>}
+        {!projects.length && <div className="empty">РџСЂРѕРµРєС‚РѕРІ РїРѕРєР° РЅРµС‚.</div>}
       </div>
     </div>
   );

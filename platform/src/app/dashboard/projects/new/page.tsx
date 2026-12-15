@@ -14,8 +14,8 @@ export default async function NewProjectPage({ searchParams }: { searchParams: P
   const [categories, projects] = await Promise.all([getProjectCategories(selected.type_slug), getAllProjectsForUser(user.id, selected.id)]);
   return (
     <div>
-      <div className="eyebrow" style={{ marginBottom: 12 }}>Новый проект</div>
-      <h1 className="section__title" style={{ marginBottom: 28 }}>Добавить работу</h1>
+      <div className="eyebrow" style={{ marginBottom: 12 }}>РќРѕРІС‹Р№ РїСЂРѕРµРєС‚</div>
+      <h1 className="section__title" style={{ marginBottom: 28 }}>Р”РѕР±Р°РІРёС‚СЊ СЂР°Р±РѕС‚Сѓ</h1>
       <ProjectForm mode="create" profileId={selected.id} typeSlug={selected.type_slug} categories={categories} profiles={profiles.map((profile) => ({ id: profile.id, name: profile.name, typeSlug: profile.type_slug }))} existingProjects={projects.map((project) => ({ id: project.id, title: project.title, cover_url: project.cover_url }))} redirectBase={`/dashboard/profiles/${selected.id}`} />
     </div>
   );

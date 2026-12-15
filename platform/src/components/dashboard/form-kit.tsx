@@ -52,16 +52,16 @@ export function LinkRows({ links, onChange }: { links: string[]; onChange: (link
   function remove(index: number) { onChange(links.filter((_, i) => i !== index)); }
   return (
     <div className="field">
-      <span className="field__label">Ссылки</span>
+      <span className="field__label">РЎСЃС‹Р»РєРё</span>
       <div className="link-rows">
         {links.map((link, index) => (
           <div key={index} className="link-row">
             <input className="field__input" value={link} onChange={(e) => set(index, e.target.value)} placeholder="https://..." />
-            <button type="button" className="link-row__remove" aria-label="Удалить ссылку" onClick={() => remove(index)}>?</button>
+            <button type="button" className="link-row__remove" aria-label="РЈРґР°Р»РёС‚СЊ СЃСЃС‹Р»РєСѓ" onClick={() => remove(index)}>?</button>
           </div>
         ))}
       </div>
-      <button type="button" className="btn btn--ghost" onClick={add}>Добавить ссылку</button>
+      <button type="button" className="btn btn--ghost" onClick={add}>Р”РѕР±Р°РІРёС‚СЊ СЃСЃС‹Р»РєСѓ</button>
     </div>
   );
 }
