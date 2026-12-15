@@ -13,7 +13,7 @@ const nav = [
 export async function SiteHeader() {
   const user = await getCurrentUser();
   const notifications = user ? await getNotifications(user.id) : [];
-  const unread = notifications.filter((n) => !n.is_read).length;
+  const unread = notifications.filter((n) => !n.read_at).length;
 
   return (
     <header className="site-header">

@@ -20,7 +20,7 @@ export default async function DashboardCommentsPage() {
               <div style={{ marginTop: 8, color: "var(--muted)" }}>{comment.body.slice(0, 180)}</div>
               <div className="muted" style={{ marginTop: 8 }}>{formatCompactDate(comment.created_at)}{comment.edited_at ? " · изменён" : ""}</div>
             </div>
-            <div className="eyebrow">+{comment.likes_count}</div>
+            <div className="eyebrow">+{comment.likes ?? 0}</div>
           </Link>
         ))}
         {!comments.length && <div className="empty">Вы ещё не оставляли комментарии.</div>}

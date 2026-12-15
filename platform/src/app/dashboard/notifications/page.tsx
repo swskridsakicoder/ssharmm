@@ -11,7 +11,7 @@ export default async function DashboardNotificationsPage() {
     <div>
       <div className="eyebrow" style={{ marginBottom: 12 }}>Уведомления</div>
       <h1 className="section__title" style={{ marginBottom: 28 }}>Что нового</h1>
-      <NotificationsPanel initialItems={notifications} />
+      <NotificationsPanel initialNotifications={notifications} />
     </div>
   );
 }

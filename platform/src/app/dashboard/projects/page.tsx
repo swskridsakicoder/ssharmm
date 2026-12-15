@@ -7,7 +7,7 @@ import { AssetImage } from "@/components/ui/asset-image";
 export default async function DashboardProjectsPage() {
   const user = await getCurrentUser();
   if (!user) redirect("/login?next=/dashboard/projects");
-  const projects = await getAllProjectsForUser(user.id);
+  const projects = await getAllProjectsForUser(user.id, user.role);
   return (
     <div>
       <div style={{ display: "flex", justifyContent: "space-between", gap: 16, alignItems: "end", flexWrap: "wrap", marginBottom: 28 }}>
@@ -19,9 +19,9 @@ export default async function DashboardProjectsPage() {
           <Link key={project.id} href={`/dashboard/profiles/${project.profile_id}/projects/${project.id}`} className="list__row">
             <div style={{ display: "flex", gap: 16, alignItems: "center" }}>
               <div style={{ width: 84, height: 64, borderRadius: 6, overflow: "hidden", background: "#eceae6", flex: "none" }}>
-                <AssetImage src={project.cover_url} alt={project.title} preset="cover-atlas" width={168} height={128} style={{ width: "100%", height: "100%", objectFit: "cover" }} />
+                <AssetImage assetId={project.cover_asset_id} alt={project.title} fallback={project.title} />
               </div>
-              <div><div className="list__title">{project.title}</div><div className="muted">{project.profile_name} · {project.is_published ? "опубликован" : "черновик"}</div></div>
+              <div><div className="list__title">{project.title}</div><div className="muted">{project.profile_name} · {project.visibility === "public" ? "опубликован" : "скрыт"}</div></div>
             </div>
             <div className="eyebrow">Открыть</div>
           </Link>
