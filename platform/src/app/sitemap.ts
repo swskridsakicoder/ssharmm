@@ -5,10 +5,11 @@ import { appUrl } from "@/lib/app-url";
 export const dynamic = "force-dynamic";
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
-  const base = appUrl();
+  const base = appUrl().replace(/\/$/, "");
+  const now = new Date();
   const staticEntries: MetadataRoute.Sitemap = [
-    { url: `${base}/`, changeFrequency: "daily", priority: 1 },
-    { url: `${base}/catalog`, changeFrequency: "daily", priority: 0.9 },
+    { url: `${base}/`, lastModified: now, changeFrequency: "daily", priority: 1 },
+    { url: `${base}/catalog`, lastModified: now, changeFrequency: "daily", priority: 0.9 },
   ];
 
   try {

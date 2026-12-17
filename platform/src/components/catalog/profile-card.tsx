@@ -2,6 +2,7 @@ import Link from "next/link";
 import { ArrowUpRight, MessageSquare, FolderOpen } from "lucide-react";
 import { AssetImage } from "@/components/ui/asset-image";
 import { FavoriteButton } from "@/components/ui/favorite-button";
+import { FavoriteLink } from "@/components/ui/favorite-link";
 import { cn, formatCount } from "@/lib/utils";
 import type { ProfileCard as ProfileCardType } from "@/types";
 
@@ -22,7 +23,11 @@ export function ProfileCard({ profile, variant = "standard", favorite = false, s
       </Link>
 
       <div className="profile-card__fav">
-        <FavoriteButton profileId={profile.id} initialFavorite={favorite} signedIn={signedIn} compact />
+        {signedIn ? (
+          <FavoriteButton profileId={profile.id} initialFavorite={favorite} signedIn compact />
+        ) : (
+          <FavoriteLink profileId={profile.id} nextPath={href} compact />
+        )}
       </div>
       <Link href={href} className="profile-card__body" data-testid="profile-card-link">
         <div className="profile-card__top">

@@ -1,23 +1,13 @@
-"use client";
-
 import Link from "next/link";
-import { motion, useReducedMotion, useScroll, useTransform } from "motion/react";
 import { ArrowRight, Search } from "lucide-react";
-import { useRef } from "react";
 import type { ProfileCard as ProfileCardType } from "@/types";
 
 export function Hero({ profiles }: { profiles: ProfileCardType[] }) {
-  const ref = useRef<HTMLDivElement>(null);
-  const reduced = useReducedMotion();
-  const { scrollYProgress } = useScroll({ target: ref, offset: ["start start", "end start"] });
-  const shiftA = useTransform(scrollYProgress, [0, 1], ["0%", reduced ? "0%" : "-12%"]);
-  const shiftB = useTransform(scrollYProgress, [0, 1], ["0%", reduced ? "0%" : "16%"]);
-
   const frames = profiles.slice(0, 3);
   const placeholders = ["АР", "ТВ", "СТ"];
 
   return (
-    <section className="hero container" ref={ref}>
+    <section className="hero container">
       <div className="hero__grid">
         <div>
           <div className="eyebrow" style={{ marginBottom: 18 }}>Каталог творческих профилей · от компаний до независимых авторов</div>
@@ -35,22 +25,21 @@ export function Hero({ profiles }: { profiles: ProfileCardType[] }) {
             <Link className="btn btn--light" href="/register">Создать свой профиль</Link>
           </div>
         </div>
-        <motion.div className="hero__stage" style={{ y: shiftA }}>
+        <div className="hero__stage">
           {[0, 1, 2].map((index) => {
             const profile = frames[index];
             return (
-              <motion.div
-                key={profile?.id ?? `placeholder-${index}`}
-                className={`hero__frame hero__frame--${["a", "b", "c"][index]}`}
-                style={index === 1 ? { y: shiftB } : undefined}
-                initial={reduced ? undefined : { opacity: 0, scale: 0.94 }}
-                animate={reduced ? undefined : { opacity: 1, scale: 1 }}
-                transition={{ duration: 0.7, delay: index * 0.12, ease: [0.2, 0.7, 0.2, 1] }}
-              >
+              <div key={profile?.id ?? `placeholder-${index}`} className={`hero__frame hero__frame--${["a", "b", "c"][index]}`}>
                 {profile ? (
                   <Link href={`/${profile.type_slug}/${profile.slug}`} aria-label={`Открыть профиль ${profile.name}`}>
                     {profile.cover_asset_id ? (
-                      <img src={`/api/media/${profile.cover_asset_id}`} alt={`Обложка профиля ${profile.name}`} loading={index === 0 ? "eager" : "lazy"} decoding="async" />
+                      <img
+                        src={`/api/media/${profile.cover_asset_id}`}
+                        alt={`Обложка профиля ${profile.name}`}
+                        loading={index === 0 ? "eager" : "lazy"}
+                        fetchPriority={index === 0 ? "high" : undefined}
+                        decoding="async"
+                      />
                     ) : (
                       <div className="asset-placeholder">{profile.name.slice(0, 2).toUpperCase()}</div>
                     )}
@@ -58,11 +47,11 @@ export function Hero({ profiles }: { profiles: ProfileCardType[] }) {
                 ) : (
                   <div className="asset-placeholder">{placeholders[index]}</div>
                 )}
-              </motion.div>
+              </div>
             );
           })}
           <span className="hero__caption">АРХИВ ПОРТФОЛИО</span>
-        </motion.div>
+        </div>
       </div>
     </section>
   );

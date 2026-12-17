@@ -6,6 +6,7 @@ import { getCurrentUser } from "@/lib/auth/session";
 import { getFavoriteIds } from "@/lib/data/account";
 import { getComments } from "@/lib/data/comments";
 import { getProfileBySlug } from "@/lib/data/profiles";
+import { pageSeo } from "@/lib/seo";
 
 export const dynamic = "force-dynamic";
 
@@ -34,24 +35,13 @@ export async function generateMetadata({ params }: { params: Promise<Params> }):
   const description = data.profile.tagline || data.profile.description.slice(0, 180);
   const path = `/${kind}/${slug}`;
   const image = data.profile.cover_asset_id ? `/api/media/${data.profile.cover_asset_id}` : undefined;
-  return {
+  return pageSeo({
     title: data.profile.name,
     description,
-    alternates: { canonical: path },
-    openGraph: {
-      type: "profile",
-      title: data.profile.name,
-      description,
-      url: path,
-      images: image ? [{ url: image }] : undefined,
-    },
-    twitter: {
-      card: image ? "summary_large_image" : "summary",
-      title: data.profile.name,
-      description,
-      images: image ? [image] : undefined,
-    },
-  };
+    path,
+    type: "profile",
+    image,
+  });
 }
 
 export default async function ProfilePage({ params }: { params: Promise<Params> }) {

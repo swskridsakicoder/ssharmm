@@ -11,7 +11,7 @@ export async function SiteHeader() {
   return (
     <header className="site-header">
       <div className="container site-header__inner">
-        <Link href="/" className="wordmark" aria-label="{sharm} — на главную">
+        <Link href="/" className="wordmark">
           {"{sharm}"} <span>АРХИВ РАБОТ</span>
         </Link>
         <nav className="main-nav" aria-label="Основная навигация">

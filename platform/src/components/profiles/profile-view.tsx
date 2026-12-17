@@ -1,6 +1,7 @@
 import { ArrowUpRight, Building2, CalendarDays, Music2, Users } from "lucide-react";
 import { AssetImage } from "@/components/ui/asset-image";
 import { FavoriteButton } from "@/components/ui/favorite-button";
+import { FavoriteLink } from "@/components/ui/favorite-link";
 import { CommentsSection } from "@/components/comments/comments-section";
 import type { Viewer } from "@/components/comments/types";
 import { ProfileInfo } from "./profile-info";
@@ -48,7 +49,11 @@ export function ProfileView({
               <span>Обсуждений: {comments.length}</span>
             </div>
           </div>
-          <FavoriteButton profileId={profile.id} initialFavorite={favorite} signedIn={signedIn} />
+          {signedIn ? (
+            <FavoriteButton profileId={profile.id} initialFavorite={favorite} signedIn />
+          ) : (
+            <FavoriteLink profileId={profile.id} nextPath={`/${profile.type_slug}/${profile.slug}`} />
+          )}
         </div>
 
         <section className="profile-section profile-section--intro">

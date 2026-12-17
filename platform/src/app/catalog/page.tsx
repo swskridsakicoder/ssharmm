@@ -1,5 +1,4 @@
 import { Suspense } from "react";
-import type { Metadata } from "next";
 import Link from "next/link";
 import { CatalogFilters } from "@/components/catalog/catalog-filters";
 import { ProfileCard } from "@/components/catalog/profile-card";
@@ -7,18 +6,15 @@ import { getCurrentUser } from "@/lib/auth/session";
 import { getFavoriteIds } from "@/lib/data/account";
 import { searchProfiles } from "@/lib/data/catalog";
 import { getProfileCategories, getProfileTypes } from "@/lib/data/profiles";
+import { pageSeo } from "@/lib/seo";
 import { catalogSchema } from "@/lib/validation";
 
-export const metadata: Metadata = {
+export const metadata = pageSeo({
   title: "Каталог",
   description: "Поиск компаний, музыкантов, 3D-художников и творческих специалистов.",
-  alternates: { canonical: "/catalog" },
-  openGraph: {
-    title: "Каталог {sharm}",
-    description: "Поиск компаний, музыкантов, 3D-художников и творческих специалистов.",
-    url: "/catalog",
-  },
-};
+  path: "/catalog",
+  ogTitle: "Каталог {sharm}",
+});
 
 type SearchParams = Record<string, string | string[] | undefined>;
 
