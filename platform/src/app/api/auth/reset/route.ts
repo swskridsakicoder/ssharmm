@@ -3,8 +3,11 @@ import { parseJson, jsonError } from "@/lib/api";
 import { resetSchema } from "@/lib/validation";
 import { query } from "@/lib/db";
 import { hashPassword, hashToken } from "@/lib/auth/password";
+import { rateLimit, requestKey } from "@/lib/rate-limit";
 
 export async function POST(request: Request) {
+  const limited = await rateLimit(requestKey(request, "reset"), 10, 10 * 60 * 1000);
+  if (!limited.ok) return jsonError(`Слишком много попыток. Повторите через ${limited.retryAfter} с.`, 429);
   const parsed = await parseJson(request, resetSchema);
   if (!parsed.ok) return parsed.response;
   const rows = await query<{ ok: boolean }>("select reset_password($1::text,$2::text) as ok",

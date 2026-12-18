@@ -4,6 +4,7 @@ import { useRouter } from "next/navigation";
 import { useState } from "react";
 import { FileUp, Trash2 } from "lucide-react";
 import { formatBytes, formatDate } from "@/lib/utils";
+import { compressImage } from "@/lib/image-compression";
 import type { MediaAsset } from "@/types";
 
 const kinds = [
@@ -27,15 +28,21 @@ export function MediaLibrary({ initialAssets }: { initialAssets: MediaAsset[] })
     setBusy(true);
     setError("");
     const form = new FormData();
-    form.set("file", file);
     form.set("kind", kind);
-    const response = await fetch("/api/upload", { method: "POST", body: form });
-    const data = await response.json();
-    if (response.ok) setAssets((current) => [data.asset as MediaAsset, ...current]);
-    else setError(data.error ?? "Ошибка загрузки");
-    setBusy(false);
-    event.target.value = "";
-    router.refresh();
+    try {
+      const prepared = kind === "image" ? await compressImage(file) : file;
+      form.set("file", prepared);
+      const response = await fetch("/api/upload", { method: "POST", body: form });
+      const data = await response.json();
+      if (response.ok) setAssets((current) => [data.asset as MediaAsset, ...current]);
+      else setError(data.error ?? "Ошибка загрузки");
+    } catch (cause) {
+      setError(cause instanceof Error ? cause.message : "Ошибка загрузки");
+    } finally {
+      setBusy(false);
+      event.target.value = "";
+      router.refresh();
+    }
   }
 
   async function remove(asset: MediaAsset) {

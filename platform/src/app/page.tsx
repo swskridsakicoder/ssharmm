@@ -12,7 +12,7 @@ export const revalidate = 30;
 const kinds = [
   { label: "Компании и студии", note: "Команды, услуги, клиенты и реальные проекты.", icon: Building2, href: "/catalog?type=company" },
   { label: "Музыканты", note: "Релизы, треки, альбомы и встроенный плеер.", icon: Music2, href: "/catalog?type=musician" },
-  { label: "3D-художники", note: "Рендеры, окружения, модели и визуализация.", icon: Clapperboard, href: "/catalog?type=3d-artist" },
+  { label: "3D-художники", note: "Рендеры, окружения, модели и визуализация.", icon: Clapperboard, href: "/catalog?type=3d_artist" },
   { label: "Визуальные авторы", note: "Фотография, иллюстрация, графика и motion.", icon: Palette, href: "/catalog?type=artist" },
 ];
 
@@ -156,9 +156,9 @@ export default async function HomePage() {
             </div>
             <div style={{ display: "grid", gap: 16, alignContent: "end", justifyItems: "start" }}>
               <p style={{ color: "#c7c9d0", maxWidth: "38ch" }}>Создайте аккаунт, выберите тип профиля, загрузите проекты и получите публичную страницу с обсуждением.</p>
-              <div style={{ display: "flex", gap: 12, flexWrap: "wrap" }}>
-                <Link className="btn btn--light" href="/register">Создать аккаунт <ArrowRight size={16} aria-hidden="true" /></Link>
-                <Link className="btn" style={{ borderColor: "#5a5d66", color: "#f3f2ee", background: "transparent" }} href="/catalog">Смотреть каталог</Link>
+              <div style={{ display: "flex", gap: 12, flexWrap: "wrap", alignItems: "center" }}>
+                <Link className="btn btn--light" href="/register">Создать профиль <ArrowRight size={16} aria-hidden="true" /></Link>
+                <Link className="cta-band__link" href="/catalog">Или посмотреть каталог</Link>
               </div>
             </div>
           </div>

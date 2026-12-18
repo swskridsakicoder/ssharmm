@@ -1,11 +1,14 @@
 import { NextResponse } from "next/server";
 import { getCurrentUser } from "@/lib/auth/session";
 import { jsonError } from "@/lib/api";
+import { rateLimit } from "@/lib/rate-limit";
 import { saveUpload, type MediaKind } from "@/lib/storage";
 
 export async function POST(request: Request) {
   const user = await getCurrentUser();
   if (!user) return jsonError("Нужно войти в аккаунт", 401);
+  const limited = await rateLimit(`upload:${user.id}`, 20, 10 * 60 * 1000);
+  if (!limited.ok) return jsonError(`Слишком много загрузок. Повторите через ${limited.retryAfter} с.`, 429);
   const form = await request.formData();
   const file = form.get("file");
   const kind = String(form.get("kind") || "image") as MediaKind;

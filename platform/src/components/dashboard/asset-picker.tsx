@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { FileUp, Image as ImageIcon, Loader2, Music, Video, Box, FileText } from "lucide-react";
+import { compressImage } from "@/lib/image-compression";
 import type { MediaAsset } from "@/types";
 
 type Preset = { id: string; label: string; kind: string; path: string; url: string };
@@ -86,9 +87,10 @@ export function AssetPicker({ value, onChange, kind, multiple = false, label = "
     setBusy(true);
     setError("");
     const form = new FormData();
-    form.set("file", file);
     form.set("kind", uploadKind);
     try {
+      const prepared = uploadKind === "image" ? await compressImage(file) : file;
+      form.set("file", prepared);
       const response = await fetch("/api/upload", { method: "POST", body: form });
       const data = await response.json();
       if (!response.ok) throw new Error(data.error ?? "Ошибка загрузки");
@@ -171,7 +173,7 @@ export function AssetPicker({ value, onChange, kind, multiple = false, label = "
             <FileUp size={16} aria-hidden="true" /> Выбрать файл
             <input type="file" hidden accept={accept[uploadKind]} onChange={upload} disabled={busy} data-testid={`upload-${kind}`} />
           </label>
-          <p className="field__hint" style={{ marginTop: 12 }}>Проверяется тип файла и его содержимое. Лимит задаётся переменной MAX_UPLOAD_MB.</p>
+          <p className="field__hint" style={{ marginTop: 12 }}>Большие JPEG и PNG автоматически сжимаются в WebP до 2000 px. Тип файла и содержимое проверяются. Лимит задаётся переменной MAX_UPLOAD_MB.</p>
         </div>
       )}
 

@@ -31,6 +31,11 @@ export function SiteFooter() {
             <Link href="/dashboard/favorites">Избранное</Link>
             <Link href="/dashboard/notifications">Уведомления</Link>
           </div>
+          <div>
+            <div className="site-footer__title">Документы</div>
+            <Link href="/privacy">Политика конфиденциальности</Link>
+            <Link href="/terms">Условия использования</Link>
+          </div>
         </div>
         <p className="eyebrow" style={{ marginTop: 36 }}>
           Профили и работы публикуют владельцы аккаунтов. Платформа задаёт структуру страниц по типу профиля.

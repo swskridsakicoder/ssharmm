@@ -4,8 +4,11 @@ import { registerSchema } from "@/lib/validation";
 import { query } from "@/lib/db";
 import { hashPassword } from "@/lib/auth/password";
 import { createSession } from "@/lib/auth/session";
+import { rateLimit, requestKey } from "@/lib/rate-limit";
 
 export async function POST(request: Request) {
+  const limited = await rateLimit(requestKey(request, "register"), 5, 10 * 60 * 1000);
+  if (!limited.ok) return jsonError(`Слишком много регистраций. Повторите через ${limited.retryAfter} с.`, 429);
   const parsed = await parseJson(request, registerSchema);
   if (!parsed.ok) return parsed.response;
   const { email, username, displayName, password } = parsed.data;

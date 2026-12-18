@@ -2,6 +2,8 @@ import type { Metadata, Viewport } from "next";
 import "./globals.css";
 import { SiteHeader } from "@/components/layout/site-header";
 import { SiteFooter } from "@/components/layout/site-footer";
+import { Analytics } from "@/components/consent/analytics";
+import { CookieBanner } from "@/components/consent/cookie-banner";
 import { appUrl } from "@/lib/app-url";
 
 const siteUrl = `${appUrl()}/`;
@@ -73,6 +75,8 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
         <SiteHeader />
         <main id="main-content">{children}</main>
         <SiteFooter />
+        <CookieBanner />
+        <Analytics />
       </body>
     </html>
   );

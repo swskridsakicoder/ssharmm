@@ -13,6 +13,7 @@ export function CommentsSection({
   const [items, setItems] = useState<Comment[]>(comments);
   const [ready, setReady] = useState(false);
   const [body, setBody] = useState("");
+  const [website, setWebsite] = useState("");
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
   const [sort, setSort] = useState<"top" | "new">("top");
@@ -37,13 +38,13 @@ export function CommentsSection({
 
   async function submit(event: React.FormEvent) {
     event.preventDefault();
-    if (!ready || busy || !body.trim()) return;
+    if (!ready || busy || !body.trim() || website) return;
     setBusy(true);
     setError("");
     const response = await fetch("/api/comments", {
       method: "POST",
       headers: { "content-type": "application/json" },
-      body: JSON.stringify({ profileId, body }),
+      body: JSON.stringify({ profileId, body, website }),
     });
     const data = await response.json().catch(() => ({}));
     setBusy(false);
@@ -75,6 +76,9 @@ export function CommentsSection({
             <textarea id="comment-body" value={body} onChange={(event) => setBody(event.target.value)}
               placeholder="Что вы думаете об этой работе?" maxLength={4000} required data-testid="comment-input" />
           </div>
+          <input name="website" type="text" value={website} onChange={(event) => setWebsite(event.target.value)}
+            tabIndex={-1} autoComplete="off" aria-hidden="true"
+            style={{ position: "absolute", left: "-9999px", width: 1, height: 1, opacity: 0 }} />
           {error && <div className="notice notice--error" role="alert" data-testid="comment-error">{error}</div>}
           <button className="btn btn--sm" type="submit" disabled={!ready || busy} data-testid="comment-submit">Опубликовать</button>
         </form>

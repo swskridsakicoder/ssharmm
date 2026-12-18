@@ -45,7 +45,9 @@ export function CommentNode({ comment, viewer, profileId, depth, ready, onChange
   async function submitReply(event: React.FormEvent) {
     event.preventDefault();
     if (!ready || !replyBody.trim()) return;
-    if (await send("POST", { profileId, parentId: comment.id, body: replyBody })) {
+    const website = String(new FormData(event.currentTarget as HTMLFormElement).get("website") ?? "");
+    if (website) return;
+    if (await send("POST", { profileId, parentId: comment.id, body: replyBody, website })) {
       setReplyBody("");
       setReplyOpen(false);
       onChanged();
@@ -145,7 +147,9 @@ export function CommentNode({ comment, viewer, profileId, depth, ready, onChange
         {replyOpen && (
           <form onSubmit={submitReply} style={{ marginTop: 14 }} data-testid="reply-form">
             <textarea value={replyBody} onChange={(event) => setReplyBody(event.target.value)} placeholder={`Ответить ${comment.author_name ?? "пользователю"}…`}
-              maxLength={4000} aria-label="Текст ответа" data-testid="reply-input" />
+              maxLength={4000} aria-label="Текст ответа" data-testid="reply-input" required />
+            <input name="website" type="text" tabIndex={-1} autoComplete="off" aria-hidden="true"
+              style={{ position: "absolute", left: "-9999px", width: 1, height: 1, opacity: 0 }} />
             <div style={{ display: "flex", gap: 8, marginTop: 8 }}>
               <button className="btn btn--sm" type="submit" disabled={!ready || busy} data-testid="reply-submit">Отправить ответ</button>
               <button className="btn btn--sm btn--ghost" type="button" onClick={() => setReplyOpen(false)}>Отмена</button>

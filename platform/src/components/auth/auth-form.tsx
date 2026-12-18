@@ -100,12 +100,14 @@ export function AuthForm({ mode, next = "/dashboard", token = "" }: { mode: Mode
         {(mode === "login" || mode === "register" || mode === "reset") && (
           <div className="field">
             <label htmlFor="password">Пароль</label>
-            <input id="password" name="password" type="password" required minLength={8} maxLength={128}
+            <input id="password" name="password" type="password" required minLength={mode === "login" ? 1 : 8} maxLength={128}
               autoComplete={mode === "login" ? "current-password" : "new-password"} data-testid={`${mode}-password`} />
             {mode === "register" && <span className="field__hint">Минимум 8 символов.</span>}
           </div>
         )}
 
+        <input name="website" type="text" tabIndex={-1} autoComplete="off" aria-hidden="true"
+          style={{ position: "absolute", left: "-9999px", width: 1, height: 1, opacity: 0 }} />
         <button className="btn" style={{ width: "100%", marginTop: 10 }} type="submit" disabled={!ready || busy} data-testid={`${mode}-submit`}>
           {busy ? "Подождите…" : info.button}
         </button>

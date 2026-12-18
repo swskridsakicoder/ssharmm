@@ -2,31 +2,38 @@ import { z } from "zod";
 
 const url = z.string().trim().url("Введите корректную ссылку").max(500);
 const label = z.string().trim().min(1).max(80);
+const honeypot = z.string().max(0, "Форма заполнена ботом").optional();
 
 export const registerSchema = z.object({
   email: z.string().trim().toLowerCase().email("Некорректный email").max(200),
   username: z.string().trim().toLowerCase().regex(/^[a-z0-9_-]{3,30}$/, "3–30 символов: латиница, цифры, _ или -"),
   displayName: z.string().trim().min(1, "Укажите имя").max(80),
   password: z.string().min(8, "Минимум 8 символов").max(128),
+  website: honeypot,
 });
 
 export const loginSchema = z.object({
-  email: z.string().trim().toLowerCase().email(),
-  password: z.string().min(1).max(128),
+  email: z.string().trim().toLowerCase().email("Некорректный email").max(200),
+  password: z.string().min(1, "Укажите пароль").max(128),
+  website: honeypot,
 });
 
-export const forgotSchema = z.object({ email: z.string().trim().toLowerCase().email() });
+export const forgotSchema = z.object({
+  email: z.string().trim().toLowerCase().email("Некорректный email").max(200),
+  website: honeypot,
+});
 
 export const resetSchema = z.object({
-  token: z.string().min(20),
+  token: z.string().min(20, "Некорректная ссылка для сброса"),
   password: z.string().min(8, "Минимум 8 символов").max(128),
+  website: honeypot,
 });
 
 export const profileSchema = z.object({
   typeId: z.string().uuid(),
   categoryId: z.string().uuid().nullable().optional(),
   slug: z.string().trim().toLowerCase().regex(/^[a-z0-9][a-z0-9-]{1,48}$/, "2–49 символов: латиница, цифры, дефис"),
-  name: z.string().trim().min(1).max(100),
+  name: z.string().trim().min(1, "Укажите название профиля").max(100),
   tagline: z.string().trim().max(180).default(""),
   description: z.string().trim().max(8000).default(""),
   details: z.object({
@@ -45,7 +52,7 @@ export const profileSchema = z.object({
 });
 
 export const projectSchema = z.object({
-  title: z.string().trim().min(1).max(140),
+  title: z.string().trim().min(1, "Укажите название работы").max(140),
   description: z.string().trim().max(2000).default(""),
   kind: z.enum(["image", "audio", "3d", "video", "case"]).default("image"),
   categoryId: z.string().uuid().nullable().optional(),
@@ -61,7 +68,8 @@ export const projectSchema = z.object({
 export const commentSchema = z.object({
   profileId: z.string().uuid(),
   parentId: z.string().uuid().nullable().optional(),
-  body: z.string().trim().min(1).max(4000),
+  body: z.string().trim().min(1, "Введите комментарий").max(4000),
+  website: honeypot,
 });
 
 export const reportSchema = z.object({
