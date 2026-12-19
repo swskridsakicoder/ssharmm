@@ -12,10 +12,13 @@ export function ProfileProject({ project, layout }: { project: Project; layout: 
   const models = media.filter((item) => item.asset?.kind === "model");
   const files = media.filter((item) => item.asset?.kind === "file");
   const coverId = project.cover_asset_id ?? images[0]?.asset_id;
-  const artist = typeof project.metadata.artist === "string" ? project.metadata.artist : "";
-  const album = typeof project.metadata.album === "string" ? project.metadata.album : "";
-  const duration = typeof project.metadata.duration === "string" ? project.metadata.duration : "";
-  const software = typeof project.metadata.software === "string" ? project.metadata.software : "";
+  const metadata = project.metadata && typeof project.metadata === "object" && !Array.isArray(project.metadata)
+    ? (project.metadata as Record<string, unknown>)
+    : {};
+  const artist = typeof metadata.artist === "string" ? metadata.artist : "";
+  const album = typeof metadata.album === "string" ? metadata.album : "";
+  const duration = typeof metadata.duration === "string" ? metadata.duration : "";
+  const software = typeof metadata.software === "string" ? metadata.software : "";
 
   return (
     <article className={cn("profile-project", layout === "musician" && "profile-project--audio", layout === "3d" && "profile-project--3d")}
@@ -65,9 +68,9 @@ export function ProfileProject({ project, layout }: { project: Project; layout: 
         {project.description && <p style={{ color: "var(--muted)" }}>{project.description}</p>}
         {project.body && <p style={{ marginTop: 14, whiteSpace: "pre-wrap" }}>{project.body}</p>}
         {project.result && <div className="notice" style={{ marginTop: 16 }}><strong>Результат. </strong>{project.result}</div>}
-        {project.external_links.length > 0 && (
+        {(Array.isArray(project.external_links) ? project.external_links : []).length > 0 && (
           <div className="chip-row">
-            {project.external_links.map((link, index) => (
+            {(Array.isArray(project.external_links) ? project.external_links : []).map((link, index) => (
               <a className="tag" key={index} href={link.url} target="_blank" rel="noreferrer noopener">
                 {link.label} <ArrowUpRight size={12} aria-hidden="true" />
               </a>

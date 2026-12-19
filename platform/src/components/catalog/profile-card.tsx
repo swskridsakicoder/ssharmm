@@ -15,7 +15,8 @@ type Props = {
 
 export function ProfileCard({ profile, variant = "standard", favorite = false, signedIn = false }: Props) {
   const href = `/${profile.type_slug}/${profile.slug}`;
-  const specialty = profile.details.specialization || profile.details.genre || "";
+  const details = profile.details ?? {};
+  const specialty = details.specialization || details.genre || "";
   return (
     <article className={cn("profile-card", variant !== "standard" && `profile-card--${variant}`)} data-testid="profile-card">
       <Link href={href} className="profile-card__media" tabIndex={-1} aria-hidden="true">

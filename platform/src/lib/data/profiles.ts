@@ -26,8 +26,8 @@ export function normalizeProfile(row: Record<string, unknown>): ProfileCard {
     ...(row as unknown as ProfileCard),
     details: (row.details as ProfileCard["details"]) ?? {},
     contacts: (row.contacts as Record<string, string>) ?? {},
-    socials: (row.socials as ProfileCard["socials"]) ?? [],
-    links: (row.links as ProfileCard["links"]) ?? [],
+    socials: Array.isArray(row.socials) ? (row.socials as ProfileCard["socials"]) : [],
+    links: Array.isArray(row.links) ? (row.links as ProfileCard["links"]) : [],
     project_count: Number(row.project_count ?? 0),
     comment_count: Number(row.comment_count ?? 0),
     favorite_count: Number(row.favorite_count ?? 0),
@@ -80,8 +80,11 @@ export async function getProjectsForProfile(profileId: string, auth: AuthContext
   );
   return rows.map((row) => ({
     ...row,
-    media: (row.media as Project["media"]) ?? [],
-    external_links: (row.external_links as Project["external_links"]) ?? [],
+    media: Array.isArray(row.media) ? (row.media as Project["media"]) : [],
+    external_links: Array.isArray(row.external_links) ? (row.external_links as Project["external_links"]) : [],
+    metadata: row.metadata && typeof row.metadata === "object" && !Array.isArray(row.metadata)
+      ? (row.metadata as Record<string, unknown>)
+      : {},
   }));
 }
 

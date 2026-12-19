@@ -30,16 +30,20 @@ export function ProfileForm({
   const [status, setStatus] = useState<Status>(profile?.status ?? "draft");
   const [avatar, setAvatar] = useState<string[]>(profile?.avatar_asset_id ? [profile.avatar_asset_id] : []);
   const [cover, setCover] = useState<string[]>(profile?.cover_asset_id ? [profile.cover_asset_id] : []);
-  const [specialization, setSpecialization] = useState(profile?.details.specialization ?? "");
-  const [genre, setGenre] = useState(profile?.details.genre ?? "");
-  const [tools, setTools] = useState((profile?.details.tools ?? []).join(", "));
-  const [services, setServices] = useState((profile?.details.services ?? []).join(", "));
-  const [clients, setClients] = useState((profile?.details.clients ?? []).join(", "));
-  const [email, setEmail] = useState(profile?.contacts.email ?? "");
-  const [phone, setPhone] = useState(profile?.contacts.phone ?? "");
-  const [city, setCity] = useState(profile?.contacts.city ?? "");
-  const [socials, setSocials] = useState<LinkPair[]>(profile?.socials?.length ? profile.socials : [{ label: "", url: "" }]);
-  const [links, setLinks] = useState<LinkPair[]>(profile?.links?.length ? profile.links : [{ label: "", url: "" }]);
+  const details = profile?.details ?? {};
+  const contacts = profile?.contacts ?? {};
+  const [specialization, setSpecialization] = useState(details.specialization ?? "");
+  const [genre, setGenre] = useState(details.genre ?? "");
+  const [tools, setTools] = useState((details.tools ?? []).join(", "));
+  const [services, setServices] = useState((details.services ?? []).join(", "));
+  const [clients, setClients] = useState((details.clients ?? []).join(", "));
+  const [email, setEmail] = useState(contacts.email ?? "");
+  const [phone, setPhone] = useState(contacts.phone ?? "");
+  const [city, setCity] = useState(contacts.city ?? "");
+  const initialSocials = Array.isArray(profile?.socials) ? profile.socials : [];
+  const initialLinks = Array.isArray(profile?.links) ? profile.links : [];
+  const [socials, setSocials] = useState<LinkPair[]>(initialSocials.length ? initialSocials : [{ label: "", url: "" }]);
+  const [links, setLinks] = useState<LinkPair[]>(initialLinks.length ? initialLinks : [{ label: "", url: "" }]);
   const [memberList, setMemberList] = useState(members);
   const [memberName, setMemberName] = useState("");
   const [memberPosition, setMemberPosition] = useState("");
@@ -100,13 +104,23 @@ export function ProfileForm({
         headers: { "content-type": "application/json" },
         body: JSON.stringify(profile ? { ...payload, id: profile.id } : payload),
       });
-      const data = await response.json();
-      if (!response.ok) throw new Error(data.error ?? "Не удалось сохранить профиль");
+      const raw = await response.text();
+      let data: { error?: string; id?: string } | null = null;
+      try {
+        data = raw ? (JSON.parse(raw) as { error?: string; id?: string }) : null;
+      } catch {
+        data = null;
+      }
+      if (!response.ok) {
+        throw new Error(data?.error || `Не удалось сохранить профиль (${response.status})`);
+      }
+      const nextId = profile?.id ?? data?.id;
+      if (!nextId) throw new Error("Сервер не вернул id профиля");
       setStatus(finalStatus);
       setMessage(finalStatus === "public" ? "Профиль опубликован." : "Изменения сохранены.");
       const destination = profile
         ? `${window.location.pathname}?saved=1`
-        : `/dashboard/profiles/${data.id}?created=1`;
+        : `/dashboard/profiles/${nextId}?created=1`;
       window.location.assign(destination);
     } catch (cause) {
       setError(cause instanceof Error ? cause.message : "Ошибка");

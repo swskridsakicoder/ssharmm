@@ -26,6 +26,9 @@ export function ProfileView({
   const isCompany = layout === "company";
   const is3d = layout === "3d";
   const publicProjects = projects.filter((project) => project.visibility === "public");
+  const socials = Array.isArray(profile.socials) ? profile.socials : [];
+  const links = Array.isArray(profile.links) ? profile.links : [];
+  const details = profile.details ?? {};
 
   return (
     <article className="public-profile">
@@ -70,11 +73,11 @@ export function ProfileView({
 
         {isCompany && (
           <>
-            {profile.details.services?.length ? (
+            {details.services?.length ? (
               <section className="profile-section">
                 <h2 className="profile-section__title">Направления и услуги</h2>
                 <div className="service-grid">
-                  {profile.details.services.map((service) => <div className="service-card" key={service}><Building2 size={18} aria-hidden="true" /><span>{service}</span></div>)}
+                  {details.services.map((service) => <div className="service-card" key={service}><Building2 size={18} aria-hidden="true" /><span>{service}</span></div>)}
                 </div>
               </section>
             ) : null}
@@ -92,10 +95,10 @@ export function ProfileView({
                 </div>
               </section>
             )}
-            {profile.details.clients?.length ? (
+            {details.clients?.length ? (
               <section className="profile-section">
                 <h2 className="profile-section__title">Клиенты и партнёры</h2>
-                <div className="chip-row">{profile.details.clients.map((client) => <span className="tag" key={client}>{client}</span>)}</div>
+                <div className="chip-row">{details.clients.map((client) => <span className="tag" key={client}>{client}</span>)}</div>
               </section>
             ) : null}
           </>
@@ -125,11 +128,11 @@ export function ProfileView({
           </div>
         </section>
 
-        {(profile.socials.length > 0 || profile.links.length > 0) && (
+        {(socials.length > 0 || links.length > 0) && (
           <section className="profile-section">
             <h2 className="profile-section__title">Ссылки</h2>
             <div className="link-list">
-              {[...profile.socials, ...profile.links].map((link, index) => (
+              {[...socials, ...links].map((link, index) => (
                 <a className="link-row" href={link.url} key={`${link.label}-${index}`} target="_blank" rel="noreferrer noopener">
                   <span>{link.label}</span><ArrowUpRight size={16} aria-hidden="true" />
                 </a>

@@ -22,11 +22,15 @@ export function ProjectForm({
   const [visibility, setVisibility] = useState<"public" | "hidden">(project?.visibility ?? "public");
   const [cover, setCover] = useState<string[]>(project?.cover_asset_id ? [project.cover_asset_id] : []);
   const [media, setMedia] = useState<string[]>(project?.media?.map((item) => item.asset_id) ?? []);
-  const [links, setLinks] = useState<LinkPair[]>(project?.external_links?.length ? project.external_links : [{ label: "", url: "" }]);
-  const [artist, setArtist] = useState(String(project?.metadata.artist ?? ""));
-  const [album, setAlbum] = useState(String(project?.metadata.album ?? ""));
-  const [duration, setDuration] = useState(String(project?.metadata.duration ?? ""));
-  const [software, setSoftware] = useState(String(project?.metadata.software ?? ""));
+  const initialLinks = Array.isArray(project?.external_links) ? project.external_links : [];
+  const [links, setLinks] = useState<LinkPair[]>(initialLinks.length ? initialLinks : [{ label: "", url: "" }]);
+  const metadata = project?.metadata && typeof project.metadata === "object" && !Array.isArray(project.metadata)
+    ? (project.metadata as Record<string, unknown>)
+    : {};
+  const [artist, setArtist] = useState(String(metadata.artist ?? ""));
+  const [album, setAlbum] = useState(String(metadata.album ?? ""));
+  const [duration, setDuration] = useState(String(metadata.duration ?? ""));
+  const [software, setSoftware] = useState(String(metadata.software ?? ""));
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
   const [message, setMessage] = useState("");
