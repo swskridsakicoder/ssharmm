@@ -30,8 +30,13 @@ export function ProfileForm({
   const [status, setStatus] = useState<Status>(profile?.status ?? "draft");
   const [avatar, setAvatar] = useState<string[]>(profile?.avatar_asset_id ? [profile.avatar_asset_id] : []);
   const [cover, setCover] = useState<string[]>(profile?.cover_asset_id ? [profile.cover_asset_id] : []);
-  const details = profile?.details ?? {};
-  const contacts = profile?.contacts ?? {};
+  const parseObj = (value: unknown): Record<string, any> => {
+    if (value && typeof value === "object" && !Array.isArray(value)) return value as Record<string, any>;
+    if (typeof value === "string") { try { const v = JSON.parse(value); return v && typeof v === "object" && !Array.isArray(v) ? v : {}; } catch { return {}; } }
+    return {};
+  };
+  const details = parseObj(profile?.details);
+  const contacts = parseObj(profile?.contacts) as Record<string, string>;
   const [specialization, setSpecialization] = useState(details.specialization ?? "");
   const [genre, setGenre] = useState(details.genre ?? "");
   const [tools, setTools] = useState((details.tools ?? []).join(", "));
@@ -40,8 +45,13 @@ export function ProfileForm({
   const [email, setEmail] = useState(contacts.email ?? "");
   const [phone, setPhone] = useState(contacts.phone ?? "");
   const [city, setCity] = useState(contacts.city ?? "");
-  const initialSocials = Array.isArray(profile?.socials) ? profile.socials : [];
-  const initialLinks = Array.isArray(profile?.links) ? profile.links : [];
+  const parseArr = (value: unknown): { label: string; url: string }[] => {
+    if (Array.isArray(value)) return value as { label: string; url: string }[];
+    if (typeof value === "string") { try { const v = JSON.parse(value); return Array.isArray(v) ? v : []; } catch { return []; } }
+    return [];
+  };
+  const initialSocials = parseArr(profile?.socials);
+  const initialLinks = parseArr(profile?.links);
   const [socials, setSocials] = useState<LinkPair[]>(initialSocials.length ? initialSocials : [{ label: "", url: "" }]);
   const [links, setLinks] = useState<LinkPair[]>(initialLinks.length ? initialLinks : [{ label: "", url: "" }]);
   const [memberList, setMemberList] = useState(members);

@@ -15,8 +15,11 @@ type Props = {
 
 export function ProfileCard({ profile, variant = "standard", favorite = false, signedIn = false }: Props) {
   const href = `/${profile.type_slug}/${profile.slug}`;
-  const details = profile.details ?? {};
-  const specialty = details.specialization || details.genre || "";
+  const rawDetails = profile.details as unknown;
+  const details = (rawDetails && typeof rawDetails === "object" && !Array.isArray(rawDetails))
+    ? (rawDetails as Record<string, any>)
+    : (typeof rawDetails === "string" ? (() => { try { const v = JSON.parse(rawDetails); return v && typeof v === "object" && !Array.isArray(v) ? v : {}; } catch { return {}; } })() : {});
+  const specialty = (typeof details.specialization === "string" && details.specialization) || (typeof details.genre === "string" && details.genre) || "";
   return (
     <article className={cn("profile-card", variant !== "standard" && `profile-card--${variant}`)} data-testid="profile-card">
       <Link href={href} className="profile-card__media" tabIndex={-1} aria-hidden="true">

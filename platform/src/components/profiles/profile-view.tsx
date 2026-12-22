@@ -26,9 +26,33 @@ export function ProfileView({
   const isCompany = layout === "company";
   const is3d = layout === "3d";
   const publicProjects = projects.filter((project) => project.visibility === "public");
-  const socials = Array.isArray(profile.socials) ? profile.socials : [];
-  const links = Array.isArray(profile.links) ? profile.links : [];
-  const details = profile.details ?? {};
+  const parseArr = (value: unknown): { label: string; url: string }[] => {
+    if (Array.isArray(value)) return value as { label: string; url: string }[];
+    if (typeof value === "string") {
+      try {
+        const parsed = JSON.parse(value);
+        return Array.isArray(parsed) ? (parsed as { label: string; url: string }[]) : [];
+      } catch {
+        return [];
+      }
+    }
+    return [];
+  };
+  const parseObj = (value: unknown): Record<string, unknown> => {
+    if (value && typeof value === "object" && !Array.isArray(value)) return value as Record<string, unknown>;
+    if (typeof value === "string") {
+      try {
+        const parsed = JSON.parse(value);
+        return parsed && typeof parsed === "object" && !Array.isArray(parsed) ? (parsed as Record<string, unknown>) : {};
+      } catch {
+        return {};
+      }
+    }
+    return {};
+  };
+  const socials = parseArr(profile.socials);
+  const links = parseArr(profile.links);
+  const details = parseObj(profile.details);
 
   return (
     <article className="public-profile">
@@ -73,11 +97,11 @@ export function ProfileView({
 
         {isCompany && (
           <>
-            {details.services?.length ? (
+            {Array.isArray(details.services) && details.services.length > 0 ? (
               <section className="profile-section">
                 <h2 className="profile-section__title">Направления и услуги</h2>
                 <div className="service-grid">
-                  {details.services.map((service) => <div className="service-card" key={service}><Building2 size={18} aria-hidden="true" /><span>{service}</span></div>)}
+                  {(details.services as string[]).map((service) => <div className="service-card" key={service}><Building2 size={18} aria-hidden="true" /><span>{service}</span></div>)}
                 </div>
               </section>
             ) : null}
@@ -95,10 +119,10 @@ export function ProfileView({
                 </div>
               </section>
             )}
-            {details.clients?.length ? (
+            {Array.isArray(details.clients) && details.clients.length > 0 ? (
               <section className="profile-section">
                 <h2 className="profile-section__title">Клиенты и партнёры</h2>
-                <div className="chip-row">{details.clients.map((client) => <span className="tag" key={client}>{client}</span>)}</div>
+                <div className="chip-row">{(details.clients as string[]).map((client) => <span className="tag" key={client}>{client}</span>)}</div>
               </section>
             ) : null}
           </>

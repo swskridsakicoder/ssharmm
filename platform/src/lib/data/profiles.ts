@@ -21,13 +21,36 @@ export function profileColumns(alias = ""): string {
 const profileFields = profileColumns();
 
 /** Приводит строку из БД к полному ProfileCard: jsonb-пустоты и счётчики. */
+export function parseJsonValue<T>(value: unknown, fallback: T): T {
+  if (value == null) return fallback;
+  if (typeof value === "string") {
+    try {
+      return parseJsonValue(JSON.parse(value) as unknown, fallback);
+    } catch {
+      return fallback;
+    }
+  }
+  return value as T;
+}
+
+function asObject<T extends Record<string, unknown>>(value: unknown, fallback: T): T {
+  const parsed = parseJsonValue<unknown>(value, fallback);
+  if (!parsed || typeof parsed !== "object" || Array.isArray(parsed)) return fallback;
+  return parsed as T;
+}
+
+function asArray<T>(value: unknown): T[] {
+  const parsed = parseJsonValue<unknown>(value, []);
+  return Array.isArray(parsed) ? (parsed as T[]) : [];
+}
+
 export function normalizeProfile(row: Record<string, unknown>): ProfileCard {
   return {
     ...(row as unknown as ProfileCard),
-    details: (row.details as ProfileCard["details"]) ?? {},
-    contacts: (row.contacts as Record<string, string>) ?? {},
-    socials: Array.isArray(row.socials) ? (row.socials as ProfileCard["socials"]) : [],
-    links: Array.isArray(row.links) ? (row.links as ProfileCard["links"]) : [],
+    details: asObject(row.details, {}),
+    contacts: asObject<Record<string, string>>(row.contacts, {}),
+    socials: asArray(row.socials),
+    links: asArray(row.links),
     project_count: Number(row.project_count ?? 0),
     comment_count: Number(row.comment_count ?? 0),
     favorite_count: Number(row.favorite_count ?? 0),
@@ -80,11 +103,9 @@ export async function getProjectsForProfile(profileId: string, auth: AuthContext
   );
   return rows.map((row) => ({
     ...row,
-    media: Array.isArray(row.media) ? (row.media as Project["media"]) : [],
-    external_links: Array.isArray(row.external_links) ? (row.external_links as Project["external_links"]) : [],
-    metadata: row.metadata && typeof row.metadata === "object" && !Array.isArray(row.metadata)
-      ? (row.metadata as Record<string, unknown>)
-      : {},
+    media: asArray(row.media),
+    external_links: asArray(row.external_links),
+    metadata: asObject<Record<string, unknown>>(row.metadata, {}),
   }));
 }
 

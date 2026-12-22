@@ -22,11 +22,19 @@ export function ProjectForm({
   const [visibility, setVisibility] = useState<"public" | "hidden">(project?.visibility ?? "public");
   const [cover, setCover] = useState<string[]>(project?.cover_asset_id ? [project.cover_asset_id] : []);
   const [media, setMedia] = useState<string[]>(project?.media?.map((item) => item.asset_id) ?? []);
-  const initialLinks = Array.isArray(project?.external_links) ? project.external_links : [];
+  const parseArr = (value: unknown): { label: string; url: string }[] => {
+    if (Array.isArray(value)) return value as { label: string; url: string }[];
+    if (typeof value === "string") { try { const v = JSON.parse(value); return Array.isArray(v) ? v : []; } catch { return []; } }
+    return [];
+  };
+  const parseObj = (value: unknown): Record<string, unknown> => {
+    if (value && typeof value === "object" && !Array.isArray(value)) return value as Record<string, unknown>;
+    if (typeof value === "string") { try { const v = JSON.parse(value); return v && typeof v === "object" && !Array.isArray(v) ? v : {}; } catch { return {}; } }
+    return {};
+  };
+  const initialLinks = parseArr(project?.external_links);
   const [links, setLinks] = useState<LinkPair[]>(initialLinks.length ? initialLinks : [{ label: "", url: "" }]);
-  const metadata = project?.metadata && typeof project.metadata === "object" && !Array.isArray(project.metadata)
-    ? (project.metadata as Record<string, unknown>)
-    : {};
+  const metadata = parseObj(project?.metadata);
   const [artist, setArtist] = useState(String(metadata.artist ?? ""));
   const [album, setAlbum] = useState(String(metadata.album ?? ""));
   const [duration, setDuration] = useState(String(metadata.duration ?? ""));
