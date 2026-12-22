@@ -38,7 +38,7 @@ export function SiteFooter() {
           </div>
         </div>
         <p className="eyebrow" style={{ marginTop: 36 }}>
-          Профили и работы публикуют владельцы аккаунтов. Платформа задаёт структуру страниц по типу профиля.
+          © SWSK Group
         </p>
       </div>
     </footer>
