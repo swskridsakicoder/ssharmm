@@ -318,18 +318,33 @@ export function ProfileForm({
       <section className="panel panel--ink form-section">
         <div className="eyebrow" style={{ color: "#adb2c0" }}>06 / Публикация</div>
         <h2 className="panel__title">Статус профиля</h2>
-        <p style={{ color: "#c7c9d0", marginBottom: 20 }}>
+        <p style={{ color: "#d5d8df", marginBottom: 22, maxWidth: 620 }}>
           Черновик виден только вам. Опубликованный профиль появляется в каталоге и получает страницу с комментариями.
         </p>
-        <div className="field" style={{ maxWidth: 320 }}>
-          <label htmlFor="profile-status">Статус</label>
-          <select id="profile-status" value={status} onChange={(event) => setStatus(event.target.value as Status)} data-testid="profile-status">
-            <option value="draft">Черновик</option>
-            <option value="public">Опубликован</option>
-            <option value="hidden">Скрыт</option>
-          </select>
+        <div className="field" style={{ marginBottom: 0 }}>
+          <span className="field__label" id="profile-status-label">Статус</span>
+          <div className="status-picker" role="radiogroup" aria-labelledby="profile-status-label" data-testid="profile-status">
+            {([
+              { value: "draft", label: "Черновик", note: "Виден только вам" },
+              { value: "public", label: "Опубликован", note: "В каталоге и на странице" },
+              { value: "hidden", label: "Скрыт", note: "Снят с показа" },
+            ] as const).map((option) => (
+              <label key={option.value} className="status-picker__option" data-active={status === option.value}>
+                <input
+                  type="radio"
+                  name="profile-status"
+                  value={option.value}
+                  checked={status === option.value}
+                  onChange={() => setStatus(option.value)}
+                  className="status-picker__input"
+                />
+                <span className="status-picker__label">{option.label}</span>
+                <span className="status-picker__note">{option.note}</span>
+              </label>
+            ))}
+          </div>
         </div>
-        <div style={{ display: "flex", flexWrap: "wrap", gap: 12, marginTop: 18 }}>
+        <div style={{ display: "flex", flexWrap: "wrap", gap: 12, marginTop: 24 }}>
           <button type="submit" className="btn btn--light" disabled={!ready || busy} data-testid="profile-save">Сохранить</button>
           <button type="button" className="btn btn--accent" disabled={!ready || busy} onClick={() => save("public")} data-testid="profile-publish">Опубликовать профиль</button>
         </div>
