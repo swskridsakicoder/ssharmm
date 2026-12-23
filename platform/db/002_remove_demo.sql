@@ -11,7 +11,6 @@ select
   c.slug as category_slug, c.name as category_name,
   u.username as owner_username, u.display_name as owner_name,
   coalesce(pr.project_count, 0)::int as project_count,
-  coalesce(cm.comment_count, 0)::int as comment_count,
   coalesce(fv.favorite_count, 0)::int as favorite_count
 from public_profiles p
 join profile_types t on t.id = p.type_id
@@ -22,11 +21,6 @@ left join (
   from projects where visibility = 'public'
   group by profile_id
 ) pr on pr.profile_id = p.id
-left join (
-  select profile_id, count(*) as comment_count
-  from comments where status = 'visible'
-  group by profile_id
-) cm on cm.profile_id = p.id
 left join (
   select profile_id, count(*) as favorite_count
   from favorites group by profile_id

@@ -169,28 +169,6 @@ create table if not exists project_media (
 );
 create index if not exists project_media_project_idx on project_media(project_id, position);
 
-create table if not exists comments (
-  id uuid primary key default gen_random_uuid(),
-  profile_id uuid not null references public_profiles(id) on delete cascade,
-  user_id uuid not null references users(id) on delete cascade,
-  parent_id uuid references comments(id) on delete cascade,
-  body text not null check (char_length(body) between 1 and 4000),
-  status text not null default 'visible' check (status in ('visible','hidden','removed')),
-  created_at timestamptz not null default now(),
-  updated_at timestamptz not null default now(),
-  edited_at timestamptz
-);
-create index if not exists comments_profile_idx on comments(profile_id, parent_id, created_at);
-create index if not exists comments_user_idx on comments(user_id, created_at desc);
-
-create table if not exists comment_reactions (
-  comment_id uuid not null references comments(id) on delete cascade,
-  user_id uuid not null references users(id) on delete cascade,
-  value smallint not null check (value in (-1, 1)),
-  created_at timestamptz not null default now(),
-  primary key (comment_id, user_id)
-);
-
 create table if not exists notifications (
   id uuid primary key default gen_random_uuid(),
   user_id uuid not null references users(id) on delete cascade,
@@ -214,7 +192,6 @@ create table if not exists reports (
   id uuid primary key default gen_random_uuid(),
   reporter_id uuid not null references users(id) on delete cascade,
   profile_id uuid references public_profiles(id) on delete cascade,
-  comment_id uuid references comments(id) on delete cascade,
   reason text not null check (reason in ('spam','abuse','offtopic','other')),
   details text not null default '' check (char_length(details) <= 2000),
   status text not null default 'open' check (status in ('open','resolved','dismissed')),
@@ -255,7 +232,6 @@ select
   u.username as owner_username,
   u.display_name as owner_name,
   (select count(*)::int from projects pr where pr.profile_id = p.id and pr.visibility = 'public') as project_count,
-  (select count(*)::int from comments c where c.profile_id = p.id and c.status = 'visible') as comment_count,
   (select count(*)::int from favorites f where f.profile_id = p.id) as favorite_count
 from public_profiles p
 join profile_types pt on pt.id = p.type_id
@@ -270,8 +246,6 @@ alter table public_profiles force row level security;
 alter table profile_members force row level security;
 alter table projects force row level security;
 alter table project_media force row level security;
-alter table comments force row level security;
-alter table comment_reactions force row level security;
 alter table notifications force row level security;
 alter table favorites force row level security;
 alter table reports force row level security;
@@ -285,8 +259,6 @@ alter table public_profiles enable row level security;
 alter table profile_members enable row level security;
 alter table projects enable row level security;
 alter table project_media enable row level security;
-alter table comments enable row level security;
-alter table comment_reactions enable row level security;
 alter table notifications enable row level security;
 alter table favorites enable row level security;
 alter table reports enable row level security;
@@ -426,15 +398,6 @@ create policy project_media_write on project_media for all using (
   exists (select 1 from projects pr where pr.id = project_id and app_owns_profile(pr.profile_id)) or app_is_admin()
 );
 
-create policy comments_read on comments for select using (
-  (status = 'visible' and exists (select 1 from public_profiles p where p.id = profile_id and p.status = 'public'))
-  or user_id = app_user_id() or app_owns_profile(profile_id) or app_is_admin()
-);
-create policy comments_insert on comments for insert with check (user_id = app_user_id() and status = 'visible');
-create policy comments_update on comments for update using (user_id = app_user_id() or app_is_admin());
-create policy comments_delete on comments for delete using (user_id = app_user_id() or app_is_admin());
-
-create policy reactions_all on comment_reactions for all using (user_id = app_user_id() or app_is_admin()) with check (user_id = app_user_id());
 create policy notifications_all on notifications for all using (user_id = app_user_id() or app_is_admin()) with check (user_id = app_user_id() or app_is_admin());
 create policy favorites_all on favorites for all using (user_id = app_user_id() or app_is_admin()) with check (user_id = app_user_id());
 create policy reports_insert on reports for insert with check (reporter_id = app_user_id());

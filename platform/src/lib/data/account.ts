@@ -48,19 +48,6 @@ export async function removeProfileMember(memberId: string, profileId: string, u
     [memberId, profileId], { userId, role });
 }
 
-export async function getModerationComments(adminId: string) {
-  return query<{
-    id: string; body: string; status: string; created_at: string; author_name: string;
-    profile_name: string; profile_slug: string; type_slug: string;
-  }>(
-    `select c.id, c.body, c.status, c.created_at, u.display_name as author_name,
-      p.name as profile_name, p.slug as profile_slug, t.slug as type_slug
-     from comments c join users u on u.id = c.user_id
-     join public_profiles p on p.id = c.profile_id
-     join profile_types t on t.id = p.type_id
-     order by c.created_at desc limit 200`, [], { userId: adminId, role: "admin" });
-}
-
 export async function getNotifications(userId: string) {
   return query<Notification>(
     "select * from notifications where user_id = $1::uuid order by created_at desc limit 100",
@@ -109,10 +96,9 @@ export async function toggleFavorite(profileId: string, userId: string) {
 }
 
 export async function getReports(adminId: string) {
-  return query<Report & { reporter_name: string; comment_body: string; profile_name: string }>(
-    `select r.*, u.display_name as reporter_name, c.body as comment_body, p.name as profile_name
+  return query<Report & { reporter_name: string; profile_name: string }>(
+    `select r.*, u.display_name as reporter_name, p.name as profile_name
      from reports r join users u on u.id = r.reporter_id
-     left join comments c on c.id = r.comment_id
      left join public_profiles p on p.id = r.profile_id
      order by r.created_at desc limit 200`, [], { userId: adminId, role: "admin" });
 }

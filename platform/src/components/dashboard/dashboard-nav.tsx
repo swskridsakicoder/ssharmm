@@ -8,7 +8,6 @@ const links = [
   { href: "/dashboard", label: "Мои профили" },
   { href: "/dashboard/projects", label: "Мои проекты" },
   { href: "/dashboard/materials", label: "Мои материалы" },
-  { href: "/dashboard/comments", label: "Мои комментарии" },
   { href: "/dashboard/notifications", label: "Уведомления" },
   { href: "/dashboard/favorites", label: "Избранное" },
   { href: "/dashboard/settings", label: "Настройки аккаунта" },

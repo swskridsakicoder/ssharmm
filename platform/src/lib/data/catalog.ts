@@ -7,7 +7,7 @@ export type CatalogParams = {
   q: string;
   type: string;
   category: string;
-  sort: "relevant" | "popular" | "new" | "discussed";
+  sort: "relevant" | "popular" | "new";
   page: number;
   favorite: boolean;
 };
@@ -59,9 +59,8 @@ export async function searchProfiles(params: CatalogParams) {
 
   const orderValues: unknown[] = [];
   let orderBy: string;
-  if (params.sort === "popular") orderBy = "v.favorite_count desc, v.comment_count desc, v.published_at desc";
+  if (params.sort === "popular") orderBy = "v.favorite_count desc, v.published_at desc";
   else if (params.sort === "new") orderBy = "v.published_at desc nulls last, v.created_at desc";
-  else if (params.sort === "discussed") orderBy = "v.comment_count desc, v.published_at desc";
   else if (tokens.length) {
     const phrase = params.q.trim().toLowerCase();
     const base = values.length;

@@ -67,7 +67,6 @@ export type ProfileCard = {
   owner_username: string;
   owner_name: string;
   project_count: number;
-  comment_count: number;
   favorite_count: number;
   is_favorite?: boolean;
 };
@@ -130,24 +129,6 @@ export type ProfileMember = {
   sort_order: number;
 };
 
-export type Comment = {
-  id: string;
-  profile_id: string;
-  user_id: string;
-  parent_id: string | null;
-  body: string;
-  status: "visible" | "hidden";
-  created_at: string;
-  updated_at: string;
-  edited_at: string | null;
-  author_name?: string;
-  author_username?: string;
-  author_avatar?: string | null;
-  likes?: number;
-  dislikes?: number;
-  my_reaction?: number | null;
-  replies?: Comment[];
-};
 
 export type Notification = {
   id: string;
@@ -164,7 +145,6 @@ export type Report = {
   id: string;
   reporter_id: string;
   profile_id: string | null;
-  comment_id: string | null;
   reason: string;
   details: string;
   status: "open" | "resolved" | "dismissed";

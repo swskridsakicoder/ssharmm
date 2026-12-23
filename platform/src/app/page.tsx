@@ -3,7 +3,7 @@ import Link from "next/link";
 import { Hero } from "@/components/home/hero";
 import { ProfileCard } from "@/components/catalog/profile-card";
 import { ProjectCard } from "@/components/catalog/project-card";
-import { getDiscussedComments, getFeaturedProfiles, getPopularProjects, getProfilesByType, getRecentProfiles } from "@/lib/data/profiles";
+import { getFeaturedProfiles, getPopularProjects, getProfilesByType, getRecentProfiles } from "@/lib/data/profiles";
 import { getFavoriteIds } from "@/lib/data/account";
 import { getCurrentUser } from "@/lib/auth/session";
 
@@ -18,13 +18,12 @@ const kinds = [
 
 export default async function HomePage() {
   const user = await getCurrentUser();
-  const [featured, recent, visual, musicians, projects, discussed, favoriteIds] = await Promise.all([
+  const [featured, recent, visual, musicians, projects, favoriteIds] = await Promise.all([
     getFeaturedProfiles(3),
     getRecentProfiles(8),
     getProfilesByType("artist", 3),
     getProfilesByType("musician", 3),
     getPopularProjects(4),
-    getDiscussedComments(3),
     user ? getFavoriteIds(user.id) : Promise.resolve([] as string[]),
   ]);
   const favoriteSet = new Set(favoriteIds);
@@ -126,26 +125,6 @@ export default async function HomePage() {
         </div>
       </section>
 
-      <section className="section section--band">
-        <div className="container">
-          <div className="section__head">
-            <div>
-              <div className="eyebrow" style={{ marginBottom: 12 }}>Обсуждаемое</div>
-              <h2 className="section__title">Комментарии, которые продолжают работу.</h2>
-              <p className="section__note" style={{ marginTop: 14 }}>Лайки, ответы и честные реакции делают профиль живым — и помогают авторам видеть, что цепляет.</p>
-            </div>
-          </div>
-          <div className="grid-3">
-            {discussed.map((comment) => (
-              <Link key={comment.id} href={`/${comment.type_slug}/${comment.profile_slug}#comment-${comment.id}`} className="quote-card">
-                <p className="quote-card__text">«{comment.body}»</p>
-                <div className="eyebrow">{comment.author_name} · {comment.profile_name}</div>
-              </Link>
-            ))}
-            {!discussed.length && <div className="empty">Первые обсуждения появятся под профилями.</div>}
-          </div>
-        </div>
-      </section>
 
       <section className="section">
         <div className="container">

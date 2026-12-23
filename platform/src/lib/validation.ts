@@ -65,15 +65,7 @@ export const projectSchema = z.object({
   mediaIds: z.array(z.string().uuid()).max(60).default([]),
 });
 
-export const commentSchema = z.object({
-  profileId: z.string().uuid(),
-  parentId: z.string().uuid().nullable().optional(),
-  body: z.string().trim().min(1, "Введите комментарий").max(4000),
-  website: honeypot,
-});
-
 export const reportSchema = z.object({
-  commentId: z.string().uuid().nullable().optional(),
   profileId: z.string().uuid().nullable().optional(),
   reason: z.enum(["spam", "abuse", "offtopic", "other"]),
   details: z.string().trim().max(2000).default(""),
@@ -83,7 +75,7 @@ export const catalogSchema = z.object({
   q: z.string().trim().max(120).default(""),
   type: z.string().max(40).default(""),
   category: z.string().max(40).default(""),
-  sort: z.enum(["relevant", "popular", "new", "discussed"]).default("relevant"),
+  sort: z.enum(["relevant", "popular", "new"]).default("relevant"),
   page: z.coerce.number().int().min(1).max(100).default(1),
   favorite: z.enum(["0", "1"]).default("0"),
 });

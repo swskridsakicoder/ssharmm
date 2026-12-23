@@ -1,9 +1,9 @@
 import Link from "next/link";
-import { ArrowUpRight, MessageSquare, FolderOpen } from "lucide-react";
+import { ArrowUpRight, FolderOpen } from "lucide-react";
 import { AssetImage } from "@/components/ui/asset-image";
 import { FavoriteButton } from "@/components/ui/favorite-button";
 import { FavoriteLink } from "@/components/ui/favorite-link";
-import { cn, formatCount } from "@/lib/utils";
+import { cn } from "@/lib/utils";
 import type { ProfileCard as ProfileCardType } from "@/types";
 
 type Props = {
@@ -45,7 +45,6 @@ export function ProfileCard({ profile, variant = "standard", favorite = false, s
         <p className="profile-card__text">{profile.tagline || profile.description}</p>
         <div className="profile-card__meta">
           <span style={{ display: "inline-flex", gap: 5, alignItems: "center" }}><FolderOpen size={13} aria-hidden="true" />{profile.project_count}</span>
-          <span style={{ display: "inline-flex", gap: 5, alignItems: "center" }}><MessageSquare size={13} aria-hidden="true" />{formatCount(profile.comment_count)}</span>
           <span style={{ marginLeft: "auto", display: "inline-flex", gap: 4, alignItems: "center" }}>Открыть <ArrowUpRight size={13} aria-hidden="true" /></span>
         </div>
       </Link>

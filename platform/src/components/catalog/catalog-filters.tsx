@@ -71,7 +71,6 @@ export function CatalogFilters({ types, categories }: { types: ProfileType[]; ca
           <option value="relevant">По relevance</option>
           <option value="popular">Популярные</option>
           <option value="new">Новые</option>
-          <option value="discussed">Обсуждаемые</option>
         </select>
         <button className="btn btn--sm" type="submit" disabled={pending}>Найти</button>
       </form>

@@ -52,7 +52,6 @@ export default async function DashboardPage({ searchParams }: { searchParams: Pr
                 </div>
                 <div className="managed-profile__stats">
                   <span>Проектов: {profile.project_count}</span>
-                  <span>Комментариев: {profile.comment_count}</span>
                   <span>Изменён: {formatDate(profile.updated_at)}</span>
                 </div>
                 <div className="managed-profile__actions">

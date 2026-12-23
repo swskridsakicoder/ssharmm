@@ -4,7 +4,6 @@ import type { Metadata } from "next";
 import { ProfileView } from "@/components/profiles/profile-view";
 import { getCurrentUser } from "@/lib/auth/session";
 import { getFavoriteIds } from "@/lib/data/account";
-import { getComments } from "@/lib/data/comments";
 import { getProfileBySlug } from "@/lib/data/profiles";
 import { pageSeo } from "@/lib/seo";
 
@@ -15,14 +14,9 @@ type Params = { kind: string; slug: string };
 const load = cache(async (kind: string, slug: string) => {
   const [data, user] = await Promise.all([getProfileBySlug(kind, slug), getCurrentUser()]);
   if (!data) return null;
-  const [comments, favorites] = await Promise.all([
-    getComments(data.profile.id, user?.id, user?.role),
-    user ? getFavoriteIds(user.id) : Promise.resolve([] as string[]),
-  ]);
+  const favorites = user ? await getFavoriteIds(user.id) : [];
   return {
     ...data,
-    comments,
-    viewer: user ? { id: user.id, displayName: user.display_name, role: user.role } : null,
     favorite: favorites.includes(data.profile.id),
     signedIn: Boolean(user),
   };
@@ -31,7 +25,7 @@ const load = cache(async (kind: string, slug: string) => {
 export async function generateMetadata({ params }: { params: Promise<Params> }): Promise<Metadata> {
   const { kind, slug } = await params;
   const data = await load(kind, slug);
-  if (!data) return { title: "Профиль не найден", robots: { index: false, follow: false } };
+  if (!data) return { title: "???????? ?? ???????", robots: { index: false, follow: false } };
   const description = data.profile.tagline || data.profile.description.slice(0, 180);
   const path = `/${kind}/${slug}`;
   const image = data.profile.cover_asset_id ? `/api/media/${data.profile.cover_asset_id}` : undefined;

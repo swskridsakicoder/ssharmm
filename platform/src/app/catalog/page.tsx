@@ -142,7 +142,6 @@ export default async function CatalogPage({ searchParams }: { searchParams: Prom
                       <span className="catalog-rank__label">{top ? "топ" : "в рейтинге"}</span>
                       <div className="catalog-rank__metric">
                         <span>{profile.favorite_count ?? 0} сохр.</span>
-                        <span>{profile.comment_count ?? 0} комм.</span>
                       </div>
                     </div>
                     <div className="catalog-rank__card">

@@ -8,7 +8,7 @@ const profileColumnNames = [
   "id", "owner_id", "type_id", "category_id", "slug", "name", "tagline", "description", "details",
   "avatar_asset_id", "cover_asset_id", "contacts", "socials", "links", "status", "featured",
   "published_at", "created_at", "updated_at", "type_slug", "type_name", "layout_key",
-  "category_slug", "category_name", "owner_username", "owner_name", "project_count", "comment_count",
+  "category_slug", "category_name", "owner_username", "owner_name", "project_count",
   "favorite_count",
 ];
 
@@ -52,7 +52,6 @@ export function normalizeProfile(row: Record<string, unknown>): ProfileCard {
     socials: asArray(row.socials),
     links: asArray(row.links),
     project_count: Number(row.project_count ?? 0),
-    comment_count: Number(row.comment_count ?? 0),
     favorite_count: Number(row.favorite_count ?? 0),
   };
 }
@@ -269,20 +268,4 @@ export async function getPopularProjects(limit = 6) {
      join profile_types pt on pt.id = pp.type_id
      where p.visibility = 'public'
      order by p.published_at desc nulls last, p.created_at desc limit $1`, [limit]);
-}
-
-export async function getDiscussedComments(limit = 3) {
-  return query<{
-    id: string; body: string; created_at: string; author_name: string; profile_id: string;
-    profile_name: string; profile_slug: string; type_slug: string; likes: number;
-  }>(
-    `select c.id, c.body, c.created_at, u.display_name as author_name,
-      pp.id as profile_id, pp.name as profile_name, pp.slug as profile_slug, pt.slug as type_slug,
-      (select count(*)::int from comment_reactions cr where cr.comment_id = c.id and cr.value = 1) as likes
-     from comments c
-     join users u on u.id = c.user_id
-     join public_profiles pp on pp.id = c.profile_id and pp.status = 'public'
-     join profile_types pt on pt.id = pp.type_id
-     where c.status = 'visible' and c.parent_id is null
-     order by likes desc, c.created_at desc limit $1`, [limit]);
 }
