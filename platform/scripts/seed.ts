@@ -29,7 +29,9 @@ const profileCategories: [string, string, string, number][] = [
   ["musician", "electronic", "Электроника", 3],
   ["musician", "hiphop", "Хип-хоп", 4],
   ["musician", "rock", "Рок", 5],
-  ["musician", "jazz", "Джаз", 6],
+  ["musician", "emo-rap", "Emo rap", 6],
+  ["musician", "rap", "Рэп", 7],
+  ["musician", "cloud-rap", "Cloud rap", 8],
 
   ["band", "rock", "Рок-группа", 1],
   ["band", "pop", "Поп-группа", 2],
