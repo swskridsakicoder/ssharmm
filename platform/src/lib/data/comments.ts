@@ -99,13 +99,12 @@ export async function updateComment(commentId: string, userId: string, body: str
 }
 
 export async function removeComment(commentId: string, userId: string, role: Role) {
+  // Hard delete: remove row from DB. Replies remain (parent FK becomes null).
   if (role !== "admin") {
-    await query("update comments set status='removed', body='[комментарий удалён автором]', updated_at=now() where id=$1::uuid and user_id=$2::uuid",
-      [commentId, userId], { userId, role });
+    await query("delete from comments where id = $1::uuid and user_id = $2::uuid", [commentId, userId], { userId, role });
     return;
   }
-  await query("update comments set status='removed', body='[комментарий удалён модератором]', updated_at=now() where id=$1::uuid",
-    [commentId], { userId, role });
+  await query("delete from comments where id = $1::uuid", [commentId], { userId, role });
 }
 
 export async function reactToComment(commentId: string, userId: string, value: 1 | -1) {

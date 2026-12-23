@@ -136,7 +136,7 @@ export type Comment = {
   user_id: string;
   parent_id: string | null;
   body: string;
-  status: "visible" | "hidden" | "removed";
+  status: "visible" | "hidden";
   created_at: string;
   updated_at: string;
   edited_at: string | null;

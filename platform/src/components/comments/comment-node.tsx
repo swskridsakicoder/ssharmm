@@ -96,7 +96,7 @@ export function CommentNode({ comment, viewer, profileId, depth, ready, onChange
   const canModerate = viewer?.role === "admin";
   const initial = (comment.author_name ?? "?").slice(0, 1).toUpperCase();
   const replyCount = comment.replies?.length ?? 0;
-  const statusLabel = comment.status === "hidden" ? "Скрыт модератором" : "Удалён";
+  const statusLabel = "Скрыт модератором";
 
   return (
     <article className={`comment${depth ? " comment--reply" : ""}`} id={`comment-${comment.id}`} data-testid="comment-item">
@@ -110,7 +110,7 @@ export function CommentNode({ comment, viewer, profileId, depth, ready, onChange
             <div className="comment__name-row">
               <span className="comment__author">{comment.author_name ?? "Пользователь"}</span>
               {isMine && <span className="comment__badge">Вы</span>}
-              {comment.status !== "visible" && <span className="tag tag--amber">{statusLabel}</span>}
+              {comment.status === "hidden" && <span className="tag tag--amber">{statusLabel}</span>}
             </div>
             <div className="comment__meta-row">
               <span className="comment__meta">@{comment.author_username ?? "user"}</span>
