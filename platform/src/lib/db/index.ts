@@ -36,6 +36,8 @@ async function createAdapter(): Promise<Adapter> {
 
   if (url) {
     const sql = postgres(url, { max: 10, prepare: false, onnotice: () => {} });
+    // Миграции содержат явные begin/commit и несколько операторов: нужен один выделенный connection (max: 1).
+    const migrationSql = postgres(url, { max: 1, prepare: false, onnotice: () => {} });
     return {
       query: async <T extends Record<string, unknown>>(text: string, params: unknown[] = []) =>
         (await sql.unsafe(text, params as never[])) as unknown as T[],
@@ -49,10 +51,10 @@ async function createAdapter(): Promise<Adapter> {
           });
         }) as Promise<T>,
       exec: async (text: string) => {
-        await sql.unsafe(text);
+        await migrationSql.unsafe(text);
       },
       close: async () => {
-        await sql.end();
+        await Promise.all([sql.end(), migrationSql.end()]);
       },
     };
   }
