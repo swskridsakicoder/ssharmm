@@ -125,10 +125,7 @@ export function ProfileView({
 
         {isMusic && (
           <section className="profile-section">
-            <div style={{ display: "flex", alignItems: "end", justifyContent: "space-between", gap: 16, flexWrap: "wrap" }}>
-              <h2 className="profile-section__title">Релизы и композиции</h2>
-              <span className="eyebrow"><Music2 size={14} aria-hidden="true" /> Аудио воспроизводится прямо в профиле</span>
-            </div>
+            <h2 className="profile-section__title">Релизы и композиции</h2>
           </section>
         )}
 
