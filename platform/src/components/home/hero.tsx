@@ -13,7 +13,7 @@ export function Hero({ profiles }: { profiles: ProfileCardType[] }) {
           <div className="eyebrow" style={{ marginBottom: 18 }}>Каталог творческих профилей · от компаний до независимых авторов</div>
           <h1 className="hero__title">Работы, за <em>которыми</em> стоят люди</h1>
           <p className="hero__lead">
-            Компании, музыканты, 3D-художники и студии в одном месте. Изучайте {"{sharm}"}, слушайте треки, смотрите проекты и оставляйте комментарии.
+            Компании, музыканты, 3D-художники и студии в одном месте. Изучайте {"{sharm}"}, слушайте треки, смотрите проекты и сохраняйте интересное.
           </p>
           <form className="hero__search" action="/catalog" method="get" role="search" data-testid="hero-search">
             <label className="sr-only" htmlFor="hero-q">Поиск компаний и авторов</label>

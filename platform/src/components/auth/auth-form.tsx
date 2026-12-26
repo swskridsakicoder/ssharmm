@@ -6,7 +6,7 @@ import { useEffect, useState } from "react";
 type Mode = "login" | "register" | "forgot" | "reset";
 
 const copy: Record<Mode, { title: string; note: string; button: string }> = {
-  login: { title: "Вход в аккаунт", note: "Войдите, чтобы создавать профили, проекты и участвовать в обсуждениях.", button: "Войти" },
+  login: { title: "Вход в аккаунт", note: "Войдите, чтобы создавать профили, проекты и сохранять интересное.", button: "Войти" },
   register: { title: "Создать аккаунт", note: "Один аккаунт может управлять несколькими профилями на платформе.", button: "Зарегистрироваться" },
   forgot: { title: "Восстановление пароля", note: "Отправим ссылку для установки нового пароля на ваш email.", button: "Отправить ссылку" },
   reset: { title: "Новый пароль", note: "Установите новый пароль для своего аккаунта.", button: "Сохранить пароль" },

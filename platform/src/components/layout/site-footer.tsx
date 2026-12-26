@@ -8,7 +8,7 @@ export function SiteFooter() {
           <div>
             <div className="wordmark">{"{sharm}"} <span>АРХИВ РАБОТ</span></div>
             <p style={{ color: "var(--muted)", fontSize: 14, marginTop: 12, maxWidth: "34ch" }}>
-              Профили компаний и авторов, проекты и обсуждения в одной библиотеке.
+              Профили компаний и авторов и их проекты в одной библиотеке.
             </p>
           </div>
           <div>

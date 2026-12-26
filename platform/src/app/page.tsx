@@ -60,7 +60,7 @@ export default async function HomePage() {
             <div>
               <div className="eyebrow" style={{ marginBottom: 12 }}>Избранные профили</div>
               <h2 className="section__title">Авторы и команды, на которые хочется смотреть.</h2>
-              <p className="section__note" style={{ marginTop: 14 }}>Подборка профилей, где особенно хорошо видна структура: описание, работы, контакты и обсуждение.</p>
+              <p className="section__note" style={{ marginTop: 14 }}>Подборка профилей, где особенно хорошо видна структура: описание, работы и контакты.</p>
             </div>
             <Link className="section__link" href="/catalog?sort=popular">Смотреть все</Link>
           </div>
@@ -134,7 +134,7 @@ export default async function HomePage() {
               <h2 style={{ fontSize: "clamp(34px, 5vw, 68px)", color: "var(--paper)", maxWidth: "12ch" }}>Покажите работу так, как она того стоит.</h2>
             </div>
             <div style={{ display: "grid", gap: 16, alignContent: "end", justifyItems: "start" }}>
-              <p style={{ color: "#c7c9d0", maxWidth: "38ch" }}>Создайте аккаунт, выберите тип профиля, загрузите проекты и получите публичную страницу с обсуждением.</p>
+              <p style={{ color: "#c7c9d0", maxWidth: "38ch" }}>Создайте аккаунт, выберите тип профиля, загрузите проекты и получите публичную страницу.</p>
               <div style={{ display: "flex", gap: 12, flexWrap: "wrap", alignItems: "center" }}>
                 <Link className="btn btn--light" href="/register">Создать профиль <ArrowRight size={16} aria-hidden="true" /></Link>
                 <Link className="cta-band__link" href="/catalog">Или посмотреть каталог</Link>

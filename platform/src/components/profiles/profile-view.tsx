@@ -7,7 +7,7 @@ import { ProfileProject } from "./profile-project";
 import { formatDate } from "@/lib/utils";
 import type { ProfileCard, ProfileMember, Project } from "@/types";
 
-/** ????????? ???????? ???????: ???????, ????????, ???????, ????? ? ??????. */
+/** Публичная страница профиля: обложка, сведения, проекты и ссылки. */
 export function ProfileView({
   profile, projects, members, favorite, signedIn,
 }: {
@@ -53,12 +53,12 @@ export function ProfileView({
   return (
     <article className="public-profile">
       <div className="profile-cover">
-        <AssetImage assetId={profile.cover_asset_id} alt={`??????? ??????? ${profile.name}`} fallback={profile.name} />
+        <AssetImage assetId={profile.cover_asset_id} alt={`Обложка профиля ${profile.name}`} fallback={profile.name} />
       </div>
 
       <div className="container">
         <div className="profile-identity">
-          <AssetImage assetId={profile.avatar_asset_id} alt={`?????? ${profile.name}`} className="profile-identity__avatar" fallback={profile.name} />
+          <AssetImage assetId={profile.avatar_asset_id} alt={`Аватар ${profile.name}`} className="profile-identity__avatar" fallback={profile.name} />
           <div style={{ flex: 1, minWidth: "min(100%, 360px)" }}>
             <div style={{ display: "flex", flexWrap: "wrap", gap: 8, marginBottom: 12 }}>
               <span className="tag tag--accent">{profile.type_name}</span>
@@ -67,8 +67,8 @@ export function ProfileView({
             <h1 className="profile-identity__name">{profile.name}</h1>
             <p className="profile-identity__tagline">{profile.tagline}</p>
             <div className="eyebrow" style={{ marginTop: 14, display: "flex", flexWrap: "wrap", gap: 16 }}>
-              <span style={{ display: "inline-flex", gap: 6, alignItems: "center" }}><CalendarDays size={13} aria-hidden="true" /> ??????????? {formatDate(profile.published_at ?? profile.created_at)}</span>
-              <span>????????: {publicProjects.length}</span>
+              <span style={{ display: "inline-flex", gap: 6, alignItems: "center" }}><CalendarDays size={13} aria-hidden="true" /> Опубликован {formatDate(profile.published_at ?? profile.created_at)}</span>
+              <span>Проектов: {publicProjects.length}</span>
             </div>
           </div>
           {signedIn ? (
@@ -81,7 +81,7 @@ export function ProfileView({
         <section className="profile-section profile-section--intro">
           <div className="profile-intro-grid">
             <div>
-              <div className="eyebrow">? ???????</div>
+              <div className="eyebrow">О профиле</div>
               <p style={{ fontSize: "clamp(18px, 2vw, 24px)", lineHeight: 1.5, marginTop: 14, whiteSpace: "pre-wrap" }}>
                 {profile.description || profile.tagline}
               </p>
@@ -94,7 +94,7 @@ export function ProfileView({
           <>
             {Array.isArray(details.services) && details.services.length > 0 ? (
               <section className="profile-section">
-                <h2 className="profile-section__title">??????????? ? ??????</h2>
+                <h2 className="profile-section__title">Направления и услуги</h2>
                 <div className="service-grid">
                   {(details.services as string[]).map((service) => <div className="service-card" key={service}><Building2 size={18} aria-hidden="true" /><span>{service}</span></div>)}
                 </div>
@@ -102,7 +102,7 @@ export function ProfileView({
             ) : null}
             {members.length > 0 && (
               <section className="profile-section">
-                <h2 className="profile-section__title">???????</h2>
+                <h2 className="profile-section__title">Команда</h2>
                 <div className="team-grid">
                   {members.map((member) => (
                     <div className="team-card" key={member.id}>
@@ -116,7 +116,7 @@ export function ProfileView({
             )}
             {Array.isArray(details.clients) && details.clients.length > 0 ? (
               <section className="profile-section">
-                <h2 className="profile-section__title">??????? ? ????????</h2>
+                <h2 className="profile-section__title">Клиенты и партнёры</h2>
                 <div className="chip-row">{(details.clients as string[]).map((client) => <span className="tag" key={client}>{client}</span>)}</div>
               </section>
             ) : null}
@@ -126,30 +126,30 @@ export function ProfileView({
         {isMusic && (
           <section className="profile-section">
             <div style={{ display: "flex", alignItems: "end", justifyContent: "space-between", gap: 16, flexWrap: "wrap" }}>
-              <h2 className="profile-section__title">?????? ? ???????????</h2>
-              <span className="eyebrow"><Music2 size={14} aria-hidden="true" /> ????? ??????????????? ????? ? ???????</span>
+              <h2 className="profile-section__title">Релизы и композиции</h2>
+              <span className="eyebrow"><Music2 size={14} aria-hidden="true" /> Аудио воспроизводится прямо в профиле</span>
             </div>
           </section>
         )}
 
         {is3d && (
           <section className="profile-section">
-            <h2 className="profile-section__title">?????? ? ????????????</h2>
-            <p style={{ color: "var(--muted)" }}>????????, ?????, ????? ? ????????????? ????????? ??????? ??????? ?? ???????? ????.</p>
+            <h2 className="profile-section__title">Рендеры и визуализация</h2>
+            <p style={{ color: "var(--muted)" }}>Галерея работ, анимации и дополнительные материалы собраны по проектам ниже.</p>
           </section>
         )}
 
         <section className="profile-section" id="projects">
-          <h2 className="profile-section__title">{isMusic ? "?????????? ??????" : isCompany ? "????????? ???????" : "??????? ? ??????"}</h2>
+          <h2 className="profile-section__title">{isMusic ? "Музыкальные работы" : isCompany ? "Реализованные проекты" : "Проекты и работы"}</h2>
           <div className="profile-projects-list">
             {publicProjects.map((project) => <ProfileProject key={project.id} project={project} layout={layout} />)}
-            {!publicProjects.length && <div className="empty">????????? ???????? ???? ???.</div>}
+            {!publicProjects.length && <div className="empty">Публичных проектов пока нет.</div>}
           </div>
         </section>
 
         {(socials.length > 0 || links.length > 0) && (
           <section className="profile-section">
-            <h2 className="profile-section__title">??????</h2>
+            <h2 className="profile-section__title">Ссылки</h2>
             <div className="link-list">
               {[...socials, ...links].map((link, index) => (
                 <a className="link-row" href={link.url} key={`${link.label}-${index}`} target="_blank" rel="noreferrer noopener">
@@ -158,7 +158,7 @@ export function ProfileView({
               ))}
               {members.some((member) => member.user_id) && (
                 <div className="eyebrow" style={{ marginTop: 14, display: "flex", gap: 6, alignItems: "center" }}>
-                  <Users size={13} aria-hidden="true" /> ? ??????? ???? ????????? ? ?????????? ?? ?????????
+                  <Users size={13} aria-hidden="true" /> У профиля есть участники с аккаунтами на платформе
                 </div>
               )}
             </div>

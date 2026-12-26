@@ -319,7 +319,7 @@ export function ProfileForm({
         <div className="eyebrow" style={{ color: "#adb2c0" }}>06 / Публикация</div>
         <h2 className="panel__title">Статус профиля</h2>
         <p style={{ color: "#d5d8df", marginBottom: 22, maxWidth: 620 }}>
-          Черновик виден только вам. Опубликованный профиль появляется в каталоге и получает страницу с комментариями.
+          Черновик виден только вам. Опубликованный профиль появляется в каталоге и получает публичную страницу.
         </p>
         <div className="field" style={{ marginBottom: 0 }}>
           <span className="field__label" id="profile-status-label">Статус</span>

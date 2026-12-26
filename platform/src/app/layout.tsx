@@ -7,7 +7,7 @@ import { CookieBanner } from "@/components/consent/cookie-banner";
 import { appUrl } from "@/lib/app-url";
 
 const siteUrl = `${appUrl()}/`;
-const description = "{sharm} — каталог компаний, музыкантов, 3D-художников и творческих специалистов. Профили, проекты, обсуждения и избранное.";
+const description = "{sharm} — каталог компаний, музыкантов, 3D-художников и творческих специалистов. Профили, проекты и избранное.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),

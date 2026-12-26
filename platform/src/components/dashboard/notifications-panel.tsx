@@ -47,7 +47,7 @@ export function NotificationsPanel({ initialNotifications }: { initialNotificati
             </article>
           );
         })}
-        {!items.length && <div className="empty">Уведомлений пока нет. Они появятся, когда кто-то прокомментирует ваш профиль или ответит вам.</div>}
+        {!items.length && <div className="empty">Уведомлений пока нет.</div>}
       </div>
     </>
   );

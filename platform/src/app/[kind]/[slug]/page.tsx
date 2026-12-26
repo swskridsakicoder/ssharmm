@@ -25,7 +25,7 @@ const load = cache(async (kind: string, slug: string) => {
 export async function generateMetadata({ params }: { params: Promise<Params> }): Promise<Metadata> {
   const { kind, slug } = await params;
   const data = await load(kind, slug);
-  if (!data) return { title: "???????? ?? ???????", robots: { index: false, follow: false } };
+  if (!data) return { title: "Профиль не найден", robots: { index: false, follow: false } };
   const description = data.profile.tagline || data.profile.description.slice(0, 180);
   const path = `/${kind}/${slug}`;
   const image = data.profile.cover_asset_id ? `/api/media/${data.profile.cover_asset_id}` : undefined;
